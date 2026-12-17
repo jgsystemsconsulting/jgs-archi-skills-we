@@ -26,6 +26,9 @@ docs/runs/**/*-compliance.json
 docs/runs/**/*-compliance-raw.txt
 docs/runs/**/*-docs-coverage.json
 docs/runs/**/*-qa.json
+!docs/runs/job-05-docs-coverage.json
+!docs/runs/job-05-qa.json
+!docs/runs/target/brownfield-qa.json
 docs/runs/**/*-disposition.md
 
 # Maintainer-only release planning (kept on disk, not published)

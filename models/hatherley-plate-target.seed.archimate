@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="Hatherley Plate Ltd Target &amp; Migration" id="id-c719db51a9ec406abbd0c720a81640db" version="5.0.0">
+  <documentation>Seed for sequenced SOAM jobs. Architecture is written by the prompt pack, not by hand.</documentation>
+  <folder name="Strategy" id="id-056b356d28584adc91f9c6acb388a7b5" type="strategy"/>
+  <folder name="Business" id="id-44e74a27085f41b9b96f38613731d2dc" type="business"/>
+  <folder name="Application" id="id-102960494b6942d1a0a9e41a8c2d90cd" type="application"/>
+  <folder name="Technology &amp; Physical" id="id-dbf1aac3eff94ee78769b5010ae97ddc" type="technology"/>
+  <folder name="Motivation" id="id-c1269d479c8946a393f9e56b170d792d" type="motivation"/>
+  <folder name="Implementation &amp; Migration" id="id-b8f861cb3f154791a688249057af8cf7" type="implementation_migration"/>
+  <folder name="Other" id="id-0e3281cf1ebe4b16bc8e0404ad2e83e7" type="other"/>
+  <folder name="Relations" id="id-5be0b3a3805c4aadad859ee88e184c26" type="relations"/>
+  <folder name="Views" id="id-46a41d1429b944bbace442785640e5e5" type="diagrams"/>
+</archimate:model>

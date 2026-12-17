@@ -3,7 +3,7 @@
 
 # Prompt record (Moorfield Range)
 
-One row after each live paste. Empty body at v1 ship.
+One row after each live paste.
 
 | Date | Job | Pasted | View Plan | Notes |
 |------|-----|--------|-----------|-------|

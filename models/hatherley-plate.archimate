@@ -313,116 +313,93 @@ Integration gateway realizes promise hand-off support without mill equipment con
   <folder name="Views" id="id-f0a8970196724c2593e4f922eb69d0ec" type="diagrams">
     <element xsi:type="archimate:ArchimateDiagramModel" name="Motivation Overview" id="id-05f18c92556242fc8ce2a2252fc36867" viewpoint="motivation">
       <child xsi:type="archimate:DiagramObject" id="id-d62392ade3304e14a0690ff6fcb5f5d4" archimateElement="id-0260a5aa995b41c7b84d93d3541592c0">
-        <bounds x="815" y="12" width="120" height="55"/>
+        <bounds x="990" y="210" width="180" height="70"/>
         <sourceConnection xsi:type="archimate:Connection" id="id-9bfd4ff7f0424a4c98081daceeb2e69a" source="id-d62392ade3304e14a0690ff6fcb5f5d4" target="id-77df10f08b8443a293f8dc27d352c352" archimateRelationship="id-667ac7aeab054091a4569dfd1f97107c">
-          <bendpoint startX="-100" endX="273" endY="-144"/>
-          <bendpoint startX="-100" startY="144" endX="273"/>
-          <bendpoint startX="-310" startY="144" endX="63"/>
+          <bendpoint startY="-115" endX="370" endY="70"/>
+          <bendpoint startX="-270" startY="-115" endX="100" endY="70"/>
+          <bendpoint startX="-270" startY="-144" endX="100" endY="41"/>
         </sourceConnection>
         <sourceConnection xsi:type="archimate:Connection" id="id-3fa1bdd1733d4f138e194d50f297ddc6" source="id-d62392ade3304e14a0690ff6fcb5f5d4" target="id-a629bb5ee0854c9d917833eb3d346c97" archimateRelationship="id-ac34f9357252446a8e90c2870dba2558">
-          <bendpoint startY="29" endX="-43" endY="-126"/>
-          <bendpoint startY="100" endX="-43" endY="-55"/>
-          <bendpoint startX="43" startY="100" endY="-55"/>
-          <bendpoint startX="43" startY="107" endY="-48"/>
+          <bendpoint startY="95" endX="-100" endY="-102"/>
+          <bendpoint startX="70" startY="95" endX="-30" endY="-102"/>
+          <bendpoint startX="70" startY="154" endX="-30" endY="-43"/>
         </sourceConnection>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-acdf9ac544d14d6ea2232bab1ef447b6" archimateElement="id-988afa0e45894cd3a657ac9c7085ed98">
-        <bounds x="1015" y="12" width="120" height="55"/>
+        <bounds x="1200" y="210" width="180" height="70"/>
         <sourceConnection xsi:type="archimate:Connection" id="id-87e882f720a34ce1bd867794bcf1e054" source="id-acdf9ac544d14d6ea2232bab1ef447b6" target="id-77df10f08b8443a293f8dc27d352c352" archimateRelationship="id-380de8549ac54ebabc4d4962e9af9943">
-          <bendpoint startY="83" endX="573" endY="-61"/>
-          <bendpoint startX="-349" startY="83" endX="224" endY="-61"/>
-          <bendpoint startX="-349" startY="144" endX="224"/>
+          <bendpoint startY="-185" endX="580"/>
         </sourceConnection>
         <sourceConnection xsi:type="archimate:Connection" id="id-5dcd5204031245be99f10065f0917fd8" source="id-acdf9ac544d14d6ea2232bab1ef447b6" target="id-a629bb5ee0854c9d917833eb3d346c97" archimateRelationship="id-2123bb07b54948ccaa6aab7a247cd503">
-          <bendpoint startY="29" endX="157" endY="-126"/>
-          <bendpoint startY="155" endX="157"/>
-          <bendpoint startX="-85" startY="155" endX="72"/>
+          <bendpoint startY="95" endX="110" endY="-102"/>
+          <bendpoint startX="-80" startY="95" endX="30" endY="-102"/>
+          <bendpoint startX="-80" startY="154" endX="30" endY="-43"/>
         </sourceConnection>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-4d985dccc48e42b89f846bdfcc889131" archimateElement="id-db0cfaa61b4048e7900b2b9bad3eea97">
-        <bounds x="414" y="12" width="120" height="55"/>
+        <bounds x="20" y="210" width="180" height="70"/>
         <sourceConnection xsi:type="archimate:Connection" id="id-e69e95140ebe467b8290fe2fa69b6fd5" source="id-4d985dccc48e42b89f846bdfcc889131" target="id-77df10f08b8443a293f8dc27d352c352" archimateRelationship="id-43ab2b86f1804fc88e87dd9113cb6965">
-          <bendpoint startY="29" endX="-28" endY="-115"/>
-          <bendpoint startY="36" endX="-28" endY="-108"/>
-          <bendpoint startX="28" startY="36" endY="-108"/>
-          <bendpoint startX="28" startY="111" endY="-33"/>
+          <bendpoint startY="-185" endX="-600"/>
         </sourceConnection>
         <sourceConnection xsi:type="archimate:Connection" id="id-b53e9b37b28c44d099fad927ad1387a5" source="id-4d985dccc48e42b89f846bdfcc889131" target="id-d203037651834aa2840c1982b81afa43" archimateRelationship="id-c6ea99817b22457c909b8328595787c0">
-          <bendpoint startX="-85" endX="117" endY="-150"/>
-          <bendpoint startX="-85" startY="150" endX="117"/>
-          <bendpoint startX="-140" startY="150" endX="62"/>
+          <bendpoint startY="95" endX="-100" endY="-102"/>
+          <bendpoint startX="70" startY="95" endX="-30" endY="-102"/>
+          <bendpoint startX="70" startY="154" endX="-30" endY="-43"/>
         </sourceConnection>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-3507f116f1ae48f6a20ac2d9a2d007e5" archimateElement="id-92664a6b007b411d979d63c25480a38c">
-        <bounds x="212" y="12" width="122" height="55"/>
+        <bounds x="230" y="210" width="180" height="70"/>
         <sourceConnection xsi:type="archimate:Connection" id="id-329925db7fed4428b2e7e13fe97f6aeb" source="id-3507f116f1ae48f6a20ac2d9a2d007e5" target="id-77df10f08b8443a293f8dc27d352c352" archimateRelationship="id-19d9b00629d14813b54456c13937e373">
-          <bendpoint startX="86" endX="-143" endY="-144"/>
-          <bendpoint startX="86" startY="135" endX="-143" endY="-9"/>
-          <bendpoint startX="160" startY="135" endX="-69" endY="-9"/>
-          <bendpoint startX="160" startY="144" endX="-69"/>
-          <bendpoint startX="167" startY="144" endX="-62"/>
+          <bendpoint startY="-115" endX="-390" endY="70"/>
+          <bendpoint startX="290" startY="-115" endX="-100" endY="70"/>
+          <bendpoint startX="290" startY="-144" endX="-100" endY="41"/>
         </sourceConnection>
         <sourceConnection xsi:type="archimate:Connection" id="id-4e64911d89d64faaa2c053df7c01cb1e" source="id-3507f116f1ae48f6a20ac2d9a2d007e5" target="id-d203037651834aa2840c1982b81afa43" archimateRelationship="id-44c44def4b364147ba651c1038a4059c">
-          <bendpoint startY="29" endX="1" endY="-121"/>
-          <bendpoint startY="117" endX="1" endY="-33"/>
-          <bendpoint startX="-1" startY="117" endY="-33"/>
+          <bendpoint startY="95" endX="110" endY="-102"/>
+          <bendpoint startX="-80" startY="95" endX="30" endY="-102"/>
+          <bendpoint startX="-80" startY="154" endX="30" endY="-43"/>
         </sourceConnection>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-2b49c1661c0e48b4a1bbcce3e73f4e50" archimateElement="id-ee9aa7f5d13c4ec9ba9da957d3768ed2">
-        <bounds x="614" y="12" width="121" height="55"/>
+        <bounds x="440" y="210" width="180" height="70"/>
         <sourceConnection xsi:type="archimate:Connection" id="id-00d3869afd524f06b6d4b6a0fafb31af" source="id-2b49c1661c0e48b4a1bbcce3e73f4e50" target="id-77df10f08b8443a293f8dc27d352c352" archimateRelationship="id-f3edb77ba6cc4bdaa6c199b09f34d6c2">
-          <bendpoint startY="137" endX="172" endY="-7"/>
-          <bendpoint startX="-109" startY="137" endX="63" endY="-7"/>
-          <bendpoint startX="-109" startY="144" endX="63"/>
+          <bendpoint startY="-90" endX="-180" endY="95"/>
+          <bendpoint startX="130" startY="-90" endX="-50" endY="95"/>
+          <bendpoint startX="130" startY="-144" endX="-50" endY="41"/>
         </sourceConnection>
         <sourceConnection xsi:type="archimate:Connection" id="id-57dd58d3939d4eedb15c2aa86b339fc1" source="id-2b49c1661c0e48b4a1bbcce3e73f4e50" target="id-ce45a2241d724651ad79f0fe7518bb6f" archimateRelationship="id-e248a5a1e04247daa01ce86499b1782f">
-          <bendpoint startY="29" endX="172" endY="-301"/>
-          <bendpoint startY="222" endX="172" endY="-108"/>
-          <bendpoint startX="17" startY="222" endX="189" endY="-108"/>
-          <bendpoint startX="17" startY="330" endX="189"/>
-          <bendpoint startX="-106" startY="330" endX="66"/>
+          <bendpoint startY="95" endX="-180" endY="-102"/>
+          <bendpoint startX="100" startY="95" endX="-80" endY="-102"/>
+          <bendpoint startX="100" startY="154" endX="-80" endY="-43"/>
         </sourceConnection>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-f77a640cb071429f9ef48ce41790fa24" archimateElement="id-9fc4203ce6ac494fbe546220c92f44b9">
-        <bounds x="12" y="12" width="120" height="55"/>
+        <bounds x="780" y="210" width="180" height="70"/>
         <sourceConnection xsi:type="archimate:Connection" id="id-df6eb2e3f5f54e7a9371720f3486ecfa" source="id-f77a640cb071429f9ef48ce41790fa24" target="id-77df10f08b8443a293f8dc27d352c352" archimateRelationship="id-489e778685bd499eb4cd1f3c4d2ab4f5">
-          <bendpoint startY="88" endX="-430" endY="-56"/>
-          <bendpoint startX="330" startY="88" endX="-100" endY="-56"/>
-          <bendpoint startX="330" startY="144" endX="-100"/>
+          <bendpoint startY="-90" endX="160" endY="95"/>
+          <bendpoint startX="-110" startY="-90" endX="50" endY="95"/>
+          <bendpoint startX="-110" startY="-144" endX="50" endY="41"/>
         </sourceConnection>
         <sourceConnection xsi:type="archimate:Connection" id="id-9eb103d1c76b4477acc2df8c9e866e40" source="id-f77a640cb071429f9ef48ce41790fa24" target="id-ce45a2241d724651ad79f0fe7518bb6f" archimateRelationship="id-533bf192ca6643b0986664aa6c9ed853">
-          <bendpoint startX="100" endX="-330" endY="-330"/>
-          <bendpoint startX="100" startY="299" endX="-330" endY="-31"/>
-          <bendpoint startX="358" startY="299" endX="-72" endY="-31"/>
-          <bendpoint startX="358" startY="330" endX="-72"/>
-          <bendpoint startX="365" startY="330" endX="-65"/>
+          <bendpoint startY="95" endX="160" endY="-102"/>
+          <bendpoint startX="-80" startY="95" endX="80" endY="-102"/>
+          <bendpoint startX="-80" startY="154" endX="80" endY="-43"/>
         </sourceConnection>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-77df10f08b8443a293f8dc27d352c352" targetConnections="id-9bfd4ff7f0424a4c98081daceeb2e69a id-87e882f720a34ce1bd867794bcf1e054 id-e69e95140ebe467b8290fe2fa69b6fd5 id-329925db7fed4428b2e7e13fe97f6aeb id-00d3869afd524f06b6d4b6a0fafb31af id-df6eb2e3f5f54e7a9371720f3486ecfa" archimateElement="id-fcf6a7e660504afaa4580a9a92e062d9">
-        <bounds x="441" y="151" width="123" height="65"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-8c01f8e4518948aebf8e13f17b42e342" source="id-77df10f08b8443a293f8dc27d352c352" target="id-ce45a2241d724651ad79f0fe7518bb6f" archimateRelationship="id-7fc557ea98cc4a81baf6e68c6637bfd5">
-          <bendpoint startY="34" endY="-152"/>
-          <bendpoint startY="138" endY="-48"/>
-        </sourceConnection>
+        <bounds x="260" y="20" width="900" height="80"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-8c01f8e4518948aebf8e13f17b42e342" source="id-77df10f08b8443a293f8dc27d352c352" target="id-ce45a2241d724651ad79f0fe7518bb6f" archimateRelationship="id-7fc557ea98cc4a81baf6e68c6637bfd5"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-ce45a2241d724651ad79f0fe7518bb6f" targetConnections="id-8c01f8e4518948aebf8e13f17b42e342 id-57dd58d3939d4eedb15c2aa86b339fc1 id-9eb103d1c76b4477acc2df8c9e866e40 id-2ae8308232fe442f851430d73d6be0a1 id-21207a9f592749a78de74ebf3aee63db" archimateElement="id-77f9fed68144498386bf15c188fc2d21">
-        <bounds x="438" y="322" width="129" height="95"/>
+        <bounds x="530" y="400" width="360" height="85"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-a629bb5ee0854c9d917833eb3d346c97" targetConnections="id-3fa1bdd1733d4f138e194d50f297ddc6 id-5dcd5204031245be99f10065f0917fd8" archimateElement="id-bbf70387a3014a0bac693ecca4cce026">
-        <bounds x="848" y="147" width="141" height="95"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-2ae8308232fe442f851430d73d6be0a1" source="id-a629bb5ee0854c9d917833eb3d346c97" target="id-ce45a2241d724651ad79f0fe7518bb6f" archimateRelationship="id-80931b7bffd04ed2875ac31bc65caa63">
-          <bendpoint startY="98" endX="416" endY="-77"/>
-          <bendpoint startX="-316" startY="98" endX="100" endY="-77"/>
-          <bendpoint startX="-316" startY="175" endX="100"/>
-        </sourceConnection>
+        <bounds x="1040" y="400" width="280" height="85"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-2ae8308232fe442f851430d73d6be0a1" source="id-a629bb5ee0854c9d917833eb3d346c97" target="id-ce45a2241d724651ad79f0fe7518bb6f" archimateRelationship="id-80931b7bffd04ed2875ac31bc65caa63"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-d203037651834aa2840c1982b81afa43" targetConnections="id-b53e9b37b28c44d099fad927ad1387a5 id-4e64911d89d64faaa2c053df7c01cb1e" archimateElement="id-8387c0d7776b46b8a08ee1ad05bd0953">
-        <bounds x="212" y="157" width="121" height="65"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-21207a9f592749a78de74ebf3aee63db" source="id-d203037651834aa2840c1982b81afa43" target="id-ce45a2241d724651ad79f0fe7518bb6f" archimateRelationship="id-6d24ba8943244ed1b7cc0adcb807ecf1">
-          <bendpoint startY="83" endX="-230" endY="-97"/>
-          <bendpoint startX="100" startY="83" endX="-130" endY="-97"/>
-          <bendpoint startX="100" startY="180" endX="-130"/>
-        </sourceConnection>
+        <bounds x="80" y="400" width="260" height="85"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-21207a9f592749a78de74ebf3aee63db" source="id-d203037651834aa2840c1982b81afa43" target="id-ce45a2241d724651ad79f0fe7518bb6f" archimateRelationship="id-6d24ba8943244ed1b7cc0adcb807ecf1"/>
       </child>
       <documentation>Evidence: stated - plant-brief.md Motivation spine; View Plan Job 01 approved
 

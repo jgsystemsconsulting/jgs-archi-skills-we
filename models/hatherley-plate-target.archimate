@@ -1,0 +1,796 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="Hatherley Plate Ltd Target &amp; Migration" id="id-dfc774f0819f46be804bafd04b6f9f00" version="5.0.0">
+  <folder name="Strategy" id="id-b042604dfe2643d99fc20b719845ccee" type="strategy">
+    <element xsi:type="archimate:ValueStream" name="Promise-to-Plate" id="id-a3f69bad21cc4731ab0548c669b2ce27">
+      <documentation>Evidence: inferred - plant-brief.md sales-to-mill chain
+End-to-end value stream from customer plate promise through mill rolling and dispatch.</documentation>
+    </element>
+    <element xsi:type="archimate:Capability" name="Order Promise" id="id-562e8a6cb9984a36a1d72a7c7a101c28">
+      <documentation>Evidence: existing - Job 02 Capability Map
+Ability to commit accurate customer plate delivery dates.</documentation>
+    </element>
+    <element xsi:type="archimate:Capability" name="Canonical Order Identity" id="id-0fd82ad6d61048a7b04cfac8b228e0a8">
+      <documentation>Evidence: stated - Target capability uplift
+Ability to mint and propagate a single canonical order key across sales and plant.</documentation>
+    </element>
+    <element xsi:type="archimate:Capability" name="Mill Schedule" id="id-c634aeae21d34ca8af3fd3a1af55749f">
+      <documentation>Evidence: existing - Job 02 Capability Map
+Ability to plan and lock plate rolling sequences on the mill.</documentation>
+    </element>
+    <element xsi:type="archimate:Capability" name="Dispatch Visibility" id="id-35b5bddfa74c4436a70f3b7e0d0d1478">
+      <documentation>Evidence: existing - Job 02 Collect
+Ability to surface real-time mill progress and dispatch status back to sales.</documentation>
+    </element>
+  </folder>
+  <folder name="Business" id="id-33001036e7824a619baeff6a65ee26e0" type="business">
+    <element xsi:type="archimate:BusinessActor" name="Hatherley Sales Desk" id="id-0f6b7247da644437a4df1e1f35c6a42a">
+      <documentation>Evidence: inferred - plant-brief.md Sales
+Commercial sales team issuing customer plate promises.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Order Coordinator" id="id-f814aaf7c6a24b6d98ab5a221ab90d2f">
+      <documentation>Evidence: existing - Job 03 BusinessRole
+Coordinates canonical order handoff between sales promise and works scheduling.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessService" name="Order Promise Service" id="id-f0fb84fcbb9e4b108e480696cb510eed">
+      <documentation>Evidence: inferred - Target business service
+Customer-facing service committing validated plate delivery dates.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Capture Canonical Order" id="id-79b1200843b447bead5e9d189148ba3a">
+      <documentation>Evidence: inferred - Target business process
+Captures customer order with canonical ID and hands off to works scheduling.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Schedule Plate Rolling" id="id-c9a17bb784a64e64b9d23f1c55669538">
+      <documentation>Evidence: existing - Job 03 Plate rolling
+Locks mill rolling slots against canonical order IDs.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" name="Canonical Order Record" id="id-fc7a216e044247dcbc9c62df0f286ae0">
+      <documentation>Evidence: inferred - Target business object
+Authoritative business record carrying customer promise, works order, and mill slot.</documentation>
+    </element>
+  </folder>
+  <folder name="Application" id="id-e7e90aadb788452d8b161df953c8455b" type="application">
+    <element xsi:type="archimate:ApplicationComponent" name="OrderSight" id="id-8d709eea4f744cadb7457146cfd25425">
+      <documentation>Evidence: existing - plant-brief.md Named systems
+Sales-facing CRM and promise visibility application.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="PlantGate" id="id-2daf1f1bfe1e4901b768e37d6cfaa1bb">
+      <documentation>Evidence: existing - plant-brief.md Named systems
+Integration gateway mediating canonical order identity and mill status.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="MillOS" id="id-877faf8a575243c8b564d1c6bc911cc0">
+      <documentation>Evidence: existing - plant-brief.md Named systems
+Shop-floor MES owning mill schedule for plate rolling.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="WorksERP" id="id-1fd0db365be84db9b18f74f73f6be58a">
+      <documentation>Evidence: existing - plant-brief.md Named systems
+Works order management system.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationFunction" name="Order Identity Sync Service" id="id-f2c5d753592346259c4e5c15b07f04aa">
+      <documentation>Evidence: inferred - Target application service
+Synchronizes canonical order IDs from OrderSight to WorksERP and MillOS.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Mill Schedule Status Service" id="id-8d38a304b0e440bbbc9d72ea5b8791ce">
+      <documentation>Evidence: inferred - Target application service
+Exposes weekly on-mill status from MillOS to OrderSight.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationInterface" name="PlantGate Order API" id="id-75c08de7f6ae4965be012270e9afdbc7">
+      <documentation>Evidence: inferred - Target interface
+REST/event interface exposing canonical order and status endpoints.</documentation>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Canonical Order Event Payload" id="id-b6270d30457a4bcea0f9106f89437b9c">
+      <documentation>Evidence: stated - Brownfield change replay
+Versioned event payload carrying canonicalOrderId, worksOrderId, and millSlotDate.</documentation>
+    </element>
+  </folder>
+  <folder name="Technology &amp; Physical" id="id-b0761509c4c8475880f05a55a3a7e504" type="technology">
+    <element xsi:type="archimate:Node" name="PlantGate Integration Host" id="id-24a4b2a99c01452dac15266edd8c71f7">
+      <documentation>Evidence: existing - Job 05 Comms room node
+On-prem Linux host running PlantGate integration services.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Mill Floor Host" id="id-b481cbe6cf464e3f89dca8331625f338">
+      <documentation>Evidence: existing - Job 05 Mill floor node
+Shop-floor host running MillOS near the rolling mill.</documentation>
+    </element>
+    <element xsi:type="archimate:SystemSoftware" name="Linux Container Runtime" id="id-2df32198d93247a097409134e8395ffb">
+      <documentation>Evidence: inferred - Target runtime
+Container runtime hosting PlantGate sync adapters.</documentation>
+    </element>
+    <element xsi:type="archimate:Artifact" name="PlantGate Sync Service Image" id="id-018f418a98964c80ab7fbb78451474f2">
+      <documentation>Evidence: inferred - Target deployable artifact
+Versioned container image implementing PlantGate Order API.</documentation>
+    </element>
+    <element xsi:type="archimate:Equipment" name="Rolling Mill Controller" id="id-747de28d420e41e0af5851ac9766412e">
+      <documentation>Evidence: existing - Job 05 Rolling equipment
+Physical plate rolling mill control equipment.</documentation>
+    </element>
+    <element xsi:type="archimate:Facility" name="Hatherley Works Mill Building" id="id-50d698f75c9046bbb66aa7b176de154c">
+      <documentation>Evidence: existing - Job 05 Hatherley Works
+Single-site plate mill building housing mill floor and comms room.</documentation>
+    </element>
+  </folder>
+  <folder name="Motivation" id="id-c24bf6fef2634e35ac1c0a8db2ed2212" type="motivation">
+    <element xsi:type="archimate:Stakeholder" name="Plant Manager" id="id-e893bf1fca214724b503c843d08c7ed1">
+      <documentation>Evidence: existing - plant-brief.md Roles
+Owns plant operations at Hatherley Works and requires weekly on-mill visibility without PromiseSheet.</documentation>
+    </element>
+    <element xsi:type="archimate:Stakeholder" name="Head of Sales" id="id-6f154a7617284afeb3707f95580967a7">
+      <documentation>Evidence: existing - plant-brief.md Roles
+Owns customer plate delivery promises and requires shared order status from the mill.</documentation>
+    </element>
+    <element xsi:type="archimate:Stakeholder" name="Integration Lead" id="id-17742150c3fe4e1fb38dc4fe95b5f45c">
+      <documentation>Evidence: existing - plant-brief.md Roles
+Owns canonical order identity and PlantGate integration contracts across sales and mill.</documentation>
+    </element>
+    <element xsi:type="archimate:Driver" name="Promised plate dates drift from mill reality" id="id-566aa3733c76408883864981f330b596">
+      <documentation>Evidence: existing - plant-brief.md Motivation spine
+Dual tracking in PromiseSheet and MillOS causes customer promises to diverge from shop-floor schedules.</documentation>
+    </element>
+    <element xsi:type="archimate:Goal" name="Single order identity from promise to rolling" id="id-fadd04d40e6340c7bcb47822dac5cc3e">
+      <documentation>Evidence: existing - plant-brief.md Motivation spine
+Establish one canonical order key linking OrderSight, WorksERP, and MillOS.</documentation>
+    </element>
+    <element xsi:type="archimate:Outcome" name="Sales and plant answer on-mill-this-week without PromiseSheet" id="id-882942e0f49e4689907ed76816a02419">
+      <documentation>Evidence: existing - plant-brief.md Motivation spine
+Retire PromiseSheet spreadsheet by surfacing live MillOS status to sales.</documentation>
+    </element>
+    <element xsi:type="archimate:Principle" name="Each system owns its domain record" id="id-0aff5b7f5be1448c9ff25b668700635d">
+      <documentation>Evidence: stated - Target architecture governance
+OrderSight owns customer promise, WorksERP owns works order, MillOS owns mill schedule.</documentation>
+    </element>
+    <element xsi:type="archimate:Constraint" name="MillOS remains shop-floor schedule system of record" id="id-6b6d1b2c787f4ed1975cefe96781fbe5">
+      <documentation>Evidence: existing - plant-brief.md Hard freeze
+OrderSight must not swallow MillOS or replace shop-floor scheduling.</documentation>
+    </element>
+    <element xsi:type="archimate:Requirement" name="OrderSight publishes canonical order ID via PlantGate" id="id-87359a16d4444c95888b47359e6054cc">
+      <documentation>Evidence: inferred - Target integration contract
+OrderSight emits canonical order identity through PlantGate API rather than direct MES coupling.</documentation>
+    </element>
+  </folder>
+  <folder name="Implementation &amp; Migration" id="id-9e484348896842a0ba2925fa78faa222" type="implementation_migration">
+    <element xsi:type="archimate:Plateau" name="Baseline: Dual-Tracked PromiseSheet" id="id-0f27f522fa5f4d22a264163c4c17044e">
+      <documentation>Evidence: existing - As-Is Hatherley Plate Ltd
+Baseline state where PromiseSheet spreadsheet duplicates order tracking.</documentation>
+    </element>
+    <element xsi:type="archimate:Plateau" name="Transition: PlantGate Order Sync" id="id-4682306f6445442c82801b2ea29ff9ba">
+      <documentation>Evidence: stated - Target migration plateau 1
+Intermediate state with PlantGate Order API live and shadow status feed active.</documentation>
+    </element>
+    <element xsi:type="archimate:Plateau" name="Target: Canonical Order Identity" id="id-e1625845a1eb448986f7e1dd41ab25ec">
+      <documentation>Evidence: stated - Target migration plateau 2
+Target state with single canonical order key and PromiseSheet retired.</documentation>
+    </element>
+    <element xsi:type="archimate:Gap" name="Gap: Missing Canonical Order Key" id="id-28fa0d0fe24845e7842aff9399a765f1">
+      <documentation>Evidence: stated - As-Is to Transition gap
+OrderSight and MillOS lack a shared immutable order identifier.</documentation>
+    </element>
+    <element xsi:type="archimate:Gap" name="Gap: Unsynced Mill Status Feed" id="id-36c11936302043a887334245e92a75ef">
+      <documentation>Evidence: stated - Transition to Target gap
+Sales still checks PromiseSheet until MillOS status feed is cut over.</documentation>
+    </element>
+    <element xsi:type="archimate:WorkPackage" name="WP-1: Deploy PlantGate Order API" id="id-f84d90d5d68d4c788b01e873f523e508">
+      <documentation>Evidence: stated - Migration work package 1
+Build and deploy PlantGate Sync Service Image and Order Identity Sync Service.</documentation>
+    </element>
+    <element xsi:type="archimate:WorkPackage" name="WP-2: Integrate MillOS Status Feed" id="id-b4669ad20712483584f71a073fcd8c46">
+      <documentation>Evidence: stated - Migration work package 2
+Connect Mill Schedule Status Service to OrderSight weekly view.</documentation>
+    </element>
+    <element xsi:type="archimate:WorkPackage" name="WP-3: Retire PromiseSheet" id="id-b2ebfead518247b588745d5412ea1dc4">
+      <documentation>Evidence: stated - Migration work package 3
+Decommission PromiseSheet spreadsheet after parallel run sign-off.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" name="Canonical Order Schema" id="id-be9144b423084b4c810771d2ee00a172">
+      <documentation>Evidence: stated - WP-1 deliverable
+Versioned Order Identity Payload schema agreed by Sales and Mill.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" name="PlantGate Sync Adapter" id="id-40c16173a0c64df2b6906c713f57cb34">
+      <documentation>Evidence: stated - WP-2 deliverable
+Production PlantGate adapter streaming MillOS status to OrderSight.</documentation>
+    </element>
+    <element xsi:type="archimate:ImplementationEvent" name="PromiseSheet Cutover" id="id-a7d8b95e369f45ef9020d1ad3d88c940">
+      <documentation>Evidence: stated - Target milestone event
+Formal retirement milestone when Plant Manager and Head of Sales sign off.</documentation>
+    </element>
+  </folder>
+  <folder name="Other" id="id-d36edec2711e4f0fb002137a387731f6" type="other"/>
+  <folder name="Relations" id="id-7d9e2c0b1bfc466b8c5dfce8d54a42cf" type="relations">
+    <element xsi:type="archimate:AssociationRelationship" id="id-8868f52ea4974b1b851b7a53acdbf87b" source="id-e893bf1fca214724b503c843d08c7ed1" target="id-566aa3733c76408883864981f330b596">
+      <documentation>Plant Manager is affected by promise-to-mill drift.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-1d6077cc9ea24d3e94279a1d3d6a9761" source="id-6f154a7617284afeb3707f95580967a7" target="id-566aa3733c76408883864981f330b596">
+      <documentation>Head of Sales is affected by promise-to-mill drift.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-72c88a6240fa4d319f61f7ef5d0e073f" source="id-17742150c3fe4e1fb38dc4fe95b5f45c" target="id-87359a16d4444c95888b47359e6054cc">
+      <documentation>Integration Lead owns PlantGate canonical order requirement.</documentation>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-a973d7a04a3a4417a272b2c955df2eff" source="id-566aa3733c76408883864981f330b596" target="id-fadd04d40e6340c7bcb47822dac5cc3e" strength="++">
+      <documentation>Drift motivates establishing a single canonical order identity.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-0dce27e370304f80a2b872b528972f01" source="id-882942e0f49e4689907ed76816a02419" target="id-fadd04d40e6340c7bcb47822dac5cc3e">
+      <documentation>Retiring PromiseSheet realizes the single-identity goal.</documentation>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-3c03004b26234cc89e4c99364143bc35" source="id-0aff5b7f5be1448c9ff25b668700635d" target="id-87359a16d4444c95888b47359e6054cc" strength="+">
+      <documentation>Domain-ownership principle shapes PlantGate integration.</documentation>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-36905d738d494f60ab23df3ca2a7ba79" source="id-6b6d1b2c787f4ed1975cefe96781fbe5" target="id-87359a16d4444c95888b47359e6054cc" strength="+">
+      <documentation>MillOS system-of-record constraint bounds PlantGate integration.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-cd7005cfedb8479ba0a6046c099afc3c" source="id-87359a16d4444c95888b47359e6054cc" target="id-882942e0f49e4689907ed76816a02419">
+      <documentation>Canonical order publishing enables answering on-mill-this-week.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-ea59af24e55041c4a2a0d87fac4c892a" source="id-a3f69bad21cc4731ab0548c669b2ce27" target="id-562e8a6cb9984a36a1d72a7c7a101c28" directed="true">
+      <documentation>Value stream opens with Order Promise.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-8a8d73e24fa54cdeafa339dd487cff4d" source="id-a3f69bad21cc4731ab0548c669b2ce27" target="id-0fd82ad6d61048a7b04cfac8b228e0a8" directed="true">
+      <documentation>Value stream relies on Canonical Order Identity.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-1648786a84cc40f9ad2dc1d8ce26a129" source="id-a3f69bad21cc4731ab0548c669b2ce27" target="id-c634aeae21d34ca8af3fd3a1af55749f" directed="true">
+      <documentation>Value stream executes via Mill Schedule.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-498528dcb9294d33ba746ba8d88225e3" source="id-a3f69bad21cc4731ab0548c669b2ce27" target="id-35b5bddfa74c4436a70f3b7e0d0d1478" directed="true">
+      <documentation>Value stream closes with Dispatch Visibility.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-4511b1ab21af4144a5975e97b3ddfe14" source="id-0fd82ad6d61048a7b04cfac8b228e0a8" target="id-87359a16d4444c95888b47359e6054cc">
+      <documentation>Canonical Order Identity capability realizes the PlantGate requirement.</documentation>
+    </element>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-b2bf06b9203041fa96e914fed80fdba5" source="id-0f6b7247da644437a4df1e1f35c6a42a" target="id-f814aaf7c6a24b6d98ab5a221ab90d2f">
+      <documentation>Sales Desk staff fulfill the Order Coordinator role.</documentation>
+    </element>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-c523563d9d4143a196e340d346bb9faf" source="id-f814aaf7c6a24b6d98ab5a221ab90d2f" target="id-79b1200843b447bead5e9d189148ba3a">
+      <documentation>Order Coordinator executes Capture Canonical Order.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-1fc75d01ea0a4fa2b1746fea7a80ad58" source="id-79b1200843b447bead5e9d189148ba3a" target="id-f0fb84fcbb9e4b108e480696cb510eed">
+      <documentation>Capture Canonical Order realizes Order Promise Service.</documentation>
+    </element>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-a097452cf35c4a8ca2866a3423d226d2" source="id-79b1200843b447bead5e9d189148ba3a" target="id-c9a17bb784a64e64b9d23f1c55669538">
+      <documentation>Canonical order capture triggers mill rolling scheduling.</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="id-88c4f54f4d324b7993db655cf95b48fc" source="id-79b1200843b447bead5e9d189148ba3a" target="id-fc7a216e044247dcbc9c62df0f286ae0">
+      <documentation>Capture Canonical Order writes Canonical Order Record.</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="id-ba66db638b58486d97f0584a28732e74" source="id-c9a17bb784a64e64b9d23f1c55669538" target="id-fc7a216e044247dcbc9c62df0f286ae0" accessType="1">
+      <documentation>Schedule Plate Rolling reads Canonical Order Record.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-5f0ab9bc06b144729c0470202706e6aa" source="id-79b1200843b447bead5e9d189148ba3a" target="id-0fd82ad6d61048a7b04cfac8b228e0a8">
+      <documentation>Capture Canonical Order realizes Canonical Order Identity.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-8e2e04cb50694598a6e45347442e029d" source="id-c9a17bb784a64e64b9d23f1c55669538" target="id-c634aeae21d34ca8af3fd3a1af55749f">
+      <documentation>Schedule Plate Rolling realizes Mill Schedule.</documentation>
+    </element>
+    <element xsi:type="archimate:CompositionRelationship" id="id-45f476bb679049119c4c1c113fed9fdb" source="id-2daf1f1bfe1e4901b768e37d6cfaa1bb" target="id-75c08de7f6ae4965be012270e9afdbc7">
+      <documentation>PlantGate exposes PlantGate Order API.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-a4ae8de0b1f44866b05727bc2f85706c" source="id-2daf1f1bfe1e4901b768e37d6cfaa1bb" target="id-f2c5d753592346259c4e5c15b07f04aa">
+      <documentation>PlantGate realizes Order Identity Sync Service.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-fe3d7f7c5e1749a18cbad087f982088b" source="id-877faf8a575243c8b564d1c6bc911cc0" target="id-8d38a304b0e440bbbc9d72ea5b8791ce">
+      <documentation>MillOS realizes Mill Schedule Status Service.</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="id-7deb236007174a73a3a19082149ecc84" source="id-f2c5d753592346259c4e5c15b07f04aa" target="id-79b1200843b447bead5e9d189148ba3a">
+      <documentation>Order Identity Sync Service serves Capture Canonical Order.</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="id-420b339dd3c840eb804b77ef62b6b6ac" source="id-8d38a304b0e440bbbc9d72ea5b8791ce" target="id-8d709eea4f744cadb7457146cfd25425">
+      <documentation>Mill Schedule Status Service serves OrderSight with live mill status.</documentation>
+    </element>
+    <element xsi:type="archimate:FlowRelationship" id="id-8b835974a06a41ada52ccf83d3d6a5cf" source="id-8d709eea4f744cadb7457146cfd25425" target="id-2daf1f1bfe1e4901b768e37d6cfaa1bb">
+      <documentation>OrderSight sends new order promises to PlantGate.</documentation>
+    </element>
+    <element xsi:type="archimate:FlowRelationship" id="id-716bc3889ad24c78a6199560fa070f59" source="id-2daf1f1bfe1e4901b768e37d6cfaa1bb" target="id-1fd0db365be84db9b18f74f73f6be58a">
+      <documentation>PlantGate forwards canonical order ID to WorksERP.</documentation>
+    </element>
+    <element xsi:type="archimate:FlowRelationship" id="id-e92a9bd342c440e1af97d252ff6f4fde" source="id-2daf1f1bfe1e4901b768e37d6cfaa1bb" target="id-877faf8a575243c8b564d1c6bc911cc0">
+      <documentation>PlantGate forwards canonical order ID to MillOS.</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="id-367ace349f544d4f96bc06a7af233286" source="id-f2c5d753592346259c4e5c15b07f04aa" target="id-b6270d30457a4bcea0f9106f89437b9c">
+      <documentation>Order Identity Sync Service writes Canonical Order Event Payload.</documentation>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" id="id-5d714cb9b0124eb4ba7472dd196c01bf" source="id-8d38a304b0e440bbbc9d72ea5b8791ce" target="id-b6270d30457a4bcea0f9106f89437b9c" accessType="1">
+      <documentation>Mill Schedule Status Service reads Order Identity Payload.</documentation>
+    </element>
+    <element xsi:type="archimate:CompositionRelationship" id="id-deecb7749d524c1ea82d213cb40d675a" source="id-24a4b2a99c01452dac15266edd8c71f7" target="id-2df32198d93247a097409134e8395ffb">
+      <documentation>PlantGate Integration Host runs Linux Container Runtime.</documentation>
+    </element>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-4606a2691bb54c17830a50d0a3157605" source="id-2df32198d93247a097409134e8395ffb" target="id-018f418a98964c80ab7fbb78451474f2">
+      <documentation>Linux Container Runtime hosts PlantGate Sync Service Image.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-c07ac561097c4a4485dd0f3f0c3c35c2" source="id-018f418a98964c80ab7fbb78451474f2" target="id-2daf1f1bfe1e4901b768e37d6cfaa1bb">
+      <documentation>PlantGate Sync Service Image realizes PlantGate application.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-fc045d1bd8da4aabadb8da2746cdc5b5" source="id-b481cbe6cf464e3f89dca8331625f338" target="id-877faf8a575243c8b564d1c6bc911cc0">
+      <documentation>Mill Floor Host realizes MillOS deployment.</documentation>
+    </element>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-21624aa087664c9b9c84009534c1e543" source="id-b481cbe6cf464e3f89dca8331625f338" target="id-747de28d420e41e0af5851ac9766412e">
+      <documentation>Mill Floor Host is assigned to Rolling Mill Controller.</documentation>
+    </element>
+    <element xsi:type="archimate:AggregationRelationship" id="id-0c459b358dc34fb8a66fafab0c788304" source="id-50d698f75c9046bbb66aa7b176de154c" target="id-b481cbe6cf464e3f89dca8331625f338">
+      <documentation>Hatherley Works Mill Building houses Mill Floor Host.</documentation>
+    </element>
+    <element xsi:type="archimate:AggregationRelationship" id="id-7dce4d00283443a997aa82f1b2f2f509" source="id-50d698f75c9046bbb66aa7b176de154c" target="id-24a4b2a99c01452dac15266edd8c71f7">
+      <documentation>Hatherley Works Mill Building houses PlantGate Integration Host.</documentation>
+    </element>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-f6dc9211543440a88514ec071db41950" source="id-0f27f522fa5f4d22a264163c4c17044e" target="id-4682306f6445442c82801b2ea29ff9ba">
+      <documentation>Baseline transitions to PlantGate Order Sync plateau.</documentation>
+    </element>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-1ae0ff37de504eb9b7fff5dffcc006f8" source="id-4682306f6445442c82801b2ea29ff9ba" target="id-e1625845a1eb448986f7e1dd41ab25ec">
+      <documentation>Transition plateau advances to Target Canonical Order Identity.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-341d4ac1b242472fae500d6abeb17107" source="id-28fa0d0fe24845e7842aff9399a765f1" target="id-0f27f522fa5f4d22a264163c4c17044e">
+      <documentation>Gap links Baseline plateau.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-f1a3cdd59b2c4436b7dcabba68e7258d" source="id-28fa0d0fe24845e7842aff9399a765f1" target="id-4682306f6445442c82801b2ea29ff9ba">
+      <documentation>Gap links Transition plateau.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-2c041affef9a45ff9496c03b9ec75d18" source="id-36c11936302043a887334245e92a75ef" target="id-4682306f6445442c82801b2ea29ff9ba">
+      <documentation>Gap links Transition plateau.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-a4120abe65c84e74884af69a4d9eb405" source="id-36c11936302043a887334245e92a75ef" target="id-e1625845a1eb448986f7e1dd41ab25ec">
+      <documentation>Gap links Target plateau.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-9427fda9e0b149a7bc6f8c4fd7030e29" source="id-f84d90d5d68d4c788b01e873f523e508" target="id-be9144b423084b4c810771d2ee00a172">
+      <documentation>WP-1 produces Canonical Order Schema.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-0876c4b9c7b148ddb4b77ae24d9d4088" source="id-b4669ad20712483584f71a073fcd8c46" target="id-40c16173a0c64df2b6906c713f57cb34">
+      <documentation>WP-2 produces PlantGate Sync Adapter.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-42371b26b4694181a2dffa688a89b0f1" source="id-f84d90d5d68d4c788b01e873f523e508" target="id-4682306f6445442c82801b2ea29ff9ba">
+      <documentation>WP-1 realizes Transition plateau.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-44fb1d81bfa244fd996025afabb4ff05" source="id-b4669ad20712483584f71a073fcd8c46" target="id-e1625845a1eb448986f7e1dd41ab25ec">
+      <documentation>WP-2 realizes Target plateau.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-fffe1b2cea3349208c44706dbc411051" source="id-b2ebfead518247b588745d5412ea1dc4" target="id-e1625845a1eb448986f7e1dd41ab25ec">
+      <documentation>WP-3 completes Target plateau by retiring PromiseSheet.</documentation>
+    </element>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-e5a22c7a49a84e3fa1ecdc0697671c31" source="id-b2ebfead518247b588745d5412ea1dc4" target="id-a7d8b95e369f45ef9020d1ad3d88c940">
+      <documentation>WP-3 triggers PromiseSheet Cutover milestone.</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-4054ceb2bac0407087f7ff08aef21ede" source="id-e1625845a1eb448986f7e1dd41ab25ec" target="id-fadd04d40e6340c7bcb47822dac5cc3e">
+      <documentation>Target plateau realizes single order identity goal.</documentation>
+    </element>
+  </folder>
+  <folder name="Views" id="id-ba583ddbf2834d8685fa3348c3d98223" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Target Motivation" id="id-4e3130b59e8143edaf43ad687d0d8f83" viewpoint="motivation">
+      <child xsi:type="archimate:DiagramObject" id="id-1692498ac8e04b95b509f659b5795fb8" archimateElement="id-e893bf1fca214724b503c843d08c7ed1">
+        <bounds x="20" y="20" width="180" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-125d689bc24a4b089f48129a45a92ae7" source="id-1692498ac8e04b95b509f659b5795fb8" target="id-36437495178d450895c004275b5de415" archimateRelationship="id-8868f52ea4974b1b851b7a53acdbf87b">
+          <bendpoint startY="36" endX="-100" endY="-86"/>
+          <bendpoint startY="43" endX="-100" endY="-79"/>
+          <bendpoint startX="58" startY="43" endX="-42" endY="-79"/>
+          <bendpoint startX="58" startY="84" endX="-42" endY="-38"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-031ed4bae10f488984397f009ca61d58" archimateElement="id-6f154a7617284afeb3707f95580967a7">
+        <bounds x="240" y="20" width="180" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-a43224243ba048658fb0a93ecab852ea" source="id-031ed4bae10f488984397f009ca61d58" target="id-36437495178d450895c004275b5de415" archimateRelationship="id-1d6077cc9ea24d3e94279a1d3d6a9761">
+          <bendpoint startX="-91" endX="29" endY="-122"/>
+          <bendpoint startX="-98" endX="22" endY="-122"/>
+          <bendpoint startX="-98" startY="84" endX="22" endY="-38"/>
+          <bendpoint startX="-78" startY="84" endX="42" endY="-38"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-eaae9856b7594167a62caea8ca0ab4b7" archimateElement="id-17742150c3fe4e1fb38dc4fe95b5f45c">
+        <bounds x="700" y="20" width="180" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cbf8e50c76df4266b97868f918d6bc9d" source="id-eaae9856b7594167a62caea8ca0ab4b7" target="id-19870d256c024c6a8f9c07546191e24c" archimateRelationship="id-72c88a6240fa4d319f61f7ef5d0e073f">
+          <bendpoint startY="36" endX="-10" endY="-216"/>
+          <bendpoint startY="207" endX="-10" endY="-45"/>
+          <bendpoint startX="-57" startY="207" endX="-67" endY="-45"/>
+          <bendpoint startX="-57" startY="214" endX="-67" endY="-38"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-36437495178d450895c004275b5de415" targetConnections="id-125d689bc24a4b089f48129a45a92ae7 id-a43224243ba048658fb0a93ecab852ea" archimateElement="id-566aa3733c76408883864981f330b596">
+        <bounds x="80" y="140" width="260" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-b240d3fb1569435da36c778bb0a50a54" source="id-36437495178d450895c004275b5de415" target="id-b2ef4a8e0b474fb19c41880879976294" archimateRelationship="id-a973d7a04a3a4417a272b2c955df2eff">
+          <bendpoint startY="39" endX="-30" endY="-91"/>
+          <bendpoint startY="85" endX="-30" endY="-45"/>
+          <bendpoint startX="30" startY="85" endY="-45"/>
+          <bendpoint startX="30" startY="92" endY="-38"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-00efc8f4b2ca40fa9d716a11ef472ec0" archimateElement="id-0aff5b7f5be1448c9ff25b668700635d">
+        <bounds x="540" y="140" width="240" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-5cbfdb0c55574cfb871f8b365b565e90" source="id-00efc8f4b2ca40fa9d716a11ef472ec0" target="id-19870d256c024c6a8f9c07546191e24c" archimateRelationship="id-3c03004b26234cc89e4c99364143bc35">
+          <bendpoint startX="121" endX="-19" endY="-130"/>
+          <bendpoint startX="141" endX="1" endY="-130"/>
+          <bendpoint startX="141" startY="92" endX="1" endY="-38"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-f0fb023d048e4e39a2be9108421375d6" archimateElement="id-6b6d1b2c787f4ed1975cefe96781fbe5">
+        <bounds x="820" y="140" width="260" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-d8b21f61f2f546a5bdb6d0311d5e36cd" source="id-f0fb023d048e4e39a2be9108421375d6" target="id-19870d256c024c6a8f9c07546191e24c" archimateRelationship="id-36905d738d494f60ab23df3ca2a7ba79">
+          <bendpoint startX="-131" endX="19" endY="-130"/>
+          <bendpoint startX="-131" startY="85" endX="19" endY="-45"/>
+          <bendpoint startX="-82" startY="85" endX="68" endY="-45"/>
+          <bendpoint startX="-82" startY="92" endX="68" endY="-38"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-19870d256c024c6a8f9c07546191e24c" targetConnections="id-cbf8e50c76df4266b97868f918d6bc9d id-5cbfdb0c55574cfb871f8b365b565e90 id-d8b21f61f2f546a5bdb6d0311d5e36cd" archimateElement="id-87359a16d4444c95888b47359e6054cc">
+        <bounds x="660" y="270" width="280" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-4d56f413bd7e4f3e9b35f35ae5ffa343" source="id-19870d256c024c6a8f9c07546191e24c" target="id-c16a9bd5d2054fd4a252779a853362be" archimateRelationship="id-cd7005cfedb8479ba0a6046c099afc3c">
+          <bendpoint startX="-141" endX="119" endY="-130"/>
+          <bendpoint startX="-260" endY="-130"/>
+          <bendpoint startX="-260" startY="92" endY="-38"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-b2ef4a8e0b474fb19c41880879976294" targetConnections="id-b240d3fb1569435da36c778bb0a50a54 id-eda50a67e4794740a3265278fa825c79" archimateElement="id-fadd04d40e6340c7bcb47822dac5cc3e">
+        <bounds x="100" y="270" width="280" height="75"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-c16a9bd5d2054fd4a252779a853362be" targetConnections="id-4d56f413bd7e4f3e9b35f35ae5ffa343" archimateElement="id-882942e0f49e4689907ed76816a02419">
+        <bounds x="380" y="400" width="320" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-eda50a67e4794740a3265278fa825c79" source="id-c16a9bd5d2054fd4a252779a853362be" target="id-b2ef4a8e0b474fb19c41880879976294" archimateRelationship="id-0dce27e370304f80a2b872b528972f01">
+          <bendpoint startX="-161" endX="139" endY="130"/>
+          <bendpoint startX="-300" endY="130"/>
+          <bendpoint startX="-300" startY="-91" endY="39"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:Note" id="id-ac1855cc7e8645db878b748c1247297c">
+        <bounds x="20" y="485" width="185" height="80"/>
+        <content>Target Motivation: single canonical order identity without merging MillOS into OrderSight.</content>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Target Capability &amp; Value Stream" id="id-b848c545989f4296b40040b3b5dd54f2" viewpoint="capability">
+      <child xsi:type="archimate:DiagramObject" id="id-abcff79b7842474783550d848f69e359" archimateElement="id-a3f69bad21cc4731ab0548c669b2ce27">
+        <bounds x="200" y="20" width="560" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-274239c48bbe488ab1634f6caa419c07" source="id-abcff79b7842474783550d848f69e359" target="id-e9ae722f2c184e0d9cfa980558b99bab" archimateRelationship="id-ea59af24e55041c4a2a0d87fac4c892a">
+          <bendpoint startX="-281" endX="79" endY="-140"/>
+          <bendpoint startX="-360" endY="-140"/>
+          <bendpoint startX="-360" startY="104" endY="-36"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="id-b6c750ba2f3642aca854c7e0f6815d49" source="id-abcff79b7842474783550d848f69e359" target="id-68a4c903be2d4f4ebd721570306f1b7f" archimateRelationship="id-8a8d73e24fa54cdeafa339dd487cff4d">
+          <bendpoint startX="-92" startY="36" endX="18" endY="-104"/>
+          <bendpoint startX="-92" startY="97" endX="18" endY="-43"/>
+          <bendpoint startX="-110" startY="97" endY="-43"/>
+          <bendpoint startX="-110" startY="104" endY="-36"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="id-db63bf94635e45f2a23cad7a454d6b35" source="id-abcff79b7842474783550d848f69e359" target="id-96682302f15f4c3392174605a2bc587f" archimateRelationship="id-1648786a84cc40f9ad2dc1d8ce26a129">
+          <bendpoint startX="92" startY="36" endX="-48" endY="-104"/>
+          <bendpoint startX="92" startY="97" endX="-48" endY="-43"/>
+          <bendpoint startX="140" startY="97" endY="-43"/>
+          <bendpoint startX="140" startY="104" endY="-36"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="id-75757b9a181f469fbe4471958be2152f" source="id-abcff79b7842474783550d848f69e359" target="id-0ae31e74855d4ae0bee99da388176412" archimateRelationship="id-498528dcb9294d33ba746ba8d88225e3">
+          <bendpoint startX="281" endX="-99" endY="-140"/>
+          <bendpoint startX="380" endY="-140"/>
+          <bendpoint startX="380" startY="104" endY="-36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-e9ae722f2c184e0d9cfa980558b99bab" targetConnections="id-274239c48bbe488ab1634f6caa419c07" archimateElement="id-562e8a6cb9984a36a1d72a7c7a101c28">
+        <bounds x="20" y="160" width="200" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-68a4c903be2d4f4ebd721570306f1b7f" targetConnections="id-b6c750ba2f3642aca854c7e0f6815d49" archimateElement="id-0fd82ad6d61048a7b04cfac8b228e0a8">
+        <bounds x="260" y="160" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-96682302f15f4c3392174605a2bc587f" targetConnections="id-db63bf94635e45f2a23cad7a454d6b35" archimateElement="id-c634aeae21d34ca8af3fd3a1af55749f">
+        <bounds x="520" y="160" width="200" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-0ae31e74855d4ae0bee99da388176412" targetConnections="id-75757b9a181f469fbe4471958be2152f" archimateElement="id-35b5bddfa74c4436a70f3b7e0d0d1478">
+        <bounds x="760" y="160" width="200" height="70"/>
+      </child>
+      <child xsi:type="archimate:Note" id="id-9aeb0763fce0445f910411416a424218">
+        <bounds x="20" y="240" width="185" height="80"/>
+        <content>Target Strategy: Promise-to-Plate value stream mapped to four capabilities.</content>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Target Business Architecture" id="id-3466b689d3c6477391617d76540ab0a3" viewpoint="business_process_cooperation">
+      <child xsi:type="archimate:DiagramObject" id="id-ee1f8c74de8249a8b2069a2af7f59f37" archimateElement="id-0f6b7247da644437a4df1e1f35c6a42a">
+        <bounds x="20" y="20" width="200" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-6a21b62fcd6f4214a2acdec1455c37bc" source="id-ee1f8c74de8249a8b2069a2af7f59f37" target="id-b062c868e0c04f8b870b8f42662b5a5e" archimateRelationship="id-b2bf06b9203041fa96e914fed80fdba5">
+          <bendpoint startX="101" endX="-159"/>
+          <bendpoint startX="159" endX="-101"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-b062c868e0c04f8b870b8f42662b5a5e" targetConnections="id-6a21b62fcd6f4214a2acdec1455c37bc" archimateElement="id-f814aaf7c6a24b6d98ab5a221ab90d2f">
+        <bounds x="280" y="20" width="200" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-f5258289131b4530ad5d8fbe7aafd8da" source="id-b062c868e0c04f8b870b8f42662b5a5e" target="id-278a56e627194a8d92c4ebe5eadd99d3" archimateRelationship="id-c523563d9d4143a196e340d346bb9faf">
+          <bendpoint startY="36" endX="-10" endY="-104"/>
+          <bendpoint startY="97" endX="-10" endY="-43"/>
+          <bendpoint startX="10" startY="97" endY="-43"/>
+          <bendpoint startX="10" startY="104" endY="-36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-6bdb6df0459c475a82cd8cf558adb1e6" targetConnections="id-6fc9e220383a4c9abfce2c4b7bde49f9" archimateElement="id-f0fb84fcbb9e4b108e480696cb510eed">
+        <bounds x="20" y="160" width="200" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-278a56e627194a8d92c4ebe5eadd99d3" targetConnections="id-f5258289131b4530ad5d8fbe7aafd8da" archimateElement="id-79b1200843b447bead5e9d189148ba3a">
+        <bounds x="280" y="160" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-6fc9e220383a4c9abfce2c4b7bde49f9" source="id-278a56e627194a8d92c4ebe5eadd99d3" target="id-6bdb6df0459c475a82cd8cf558adb1e6" archimateRelationship="id-1fc75d01ea0a4fa2b1746fea7a80ad58">
+          <bendpoint startX="-111" endX="159"/>
+          <bendpoint startX="-169" endX="101"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c55f5c639d644f51b127418d3994ea28" source="id-278a56e627194a8d92c4ebe5eadd99d3" target="id-b4418a957352459eaf34faccdd128bad" archimateRelationship="id-a097452cf35c4a8ca2866a3423d226d2">
+          <bendpoint startX="111" startY="-12" endX="-169" endY="-12"/>
+          <bendpoint startX="169" startY="-12" endX="-111" endY="-12"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="id-b910fac3ff6a488fa45dbd55b1d0e4ab" source="id-278a56e627194a8d92c4ebe5eadd99d3" target="id-7b86bc97145842d59c0e29079b143a31" archimateRelationship="id-88c4f54f4d324b7993db655cf95b48fc">
+          <bendpoint startX="111" endX="-29" endY="-140"/>
+          <bendpoint startX="111" startY="104" endX="-29" endY="-36"/>
+          <bendpoint startX="105" startY="104" endX="-35" endY="-36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-b4418a957352459eaf34faccdd128bad" targetConnections="id-c55f5c639d644f51b127418d3994ea28" archimateElement="id-c9a17bb784a64e64b9d23f1c55669538">
+        <bounds x="560" y="160" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-ef48a4771ee04e7cbd3cb2fa3fd6e5cc" source="id-b4418a957352459eaf34faccdd128bad" target="id-7b86bc97145842d59c0e29079b143a31" archimateRelationship="id-ba66db638b58486d97f0584a28732e74">
+          <bendpoint startX="-111" endX="29" endY="-140"/>
+          <bendpoint startX="-111" startY="104" endX="29" endY="-36"/>
+          <bendpoint startX="-105" startY="104" endX="35" endY="-36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-7b86bc97145842d59c0e29079b143a31" targetConnections="id-b910fac3ff6a488fa45dbd55b1d0e4ab id-ef48a4771ee04e7cbd3cb2fa3fd6e5cc" archimateElement="id-fc7a216e044247dcbc9c62df0f286ae0">
+        <bounds x="420" y="300" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:Note" id="id-594e3d8154b443cc87c043dea55dd44b">
+        <bounds x="20" y="380" width="185" height="80"/>
+        <content>Target Business: Capture Canonical Order and Schedule Plate Rolling share Canonical Order Record.</content>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Target Application &amp; Integration" id="id-a52b732ec22c4d5a8da189a784bad122" viewpoint="application_cooperation">
+      <child xsi:type="archimate:DiagramObject" id="id-fc6c08d906f543a9aebddaf1d9675e54" targetConnections="id-74cb61aa70b845f09331738958712f6a" archimateElement="id-8d709eea4f744cadb7457146cfd25425">
+        <bounds x="330" y="202" width="180" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cf4001d02cab460ab7c5d4bbfe6a3f69" source="id-fc6c08d906f543a9aebddaf1d9675e54" target="id-e80d3ac7b5e04bb2bf4b1eab9422e80e" archimateRelationship="id-8b835974a06a41ada52ccf83d3d6a5cf">
+          <bendpoint startY="39" endY="-156"/>
+          <bendpoint startY="157" endY="-38"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-e80d3ac7b5e04bb2bf4b1eab9422e80e" targetConnections="id-cf4001d02cab460ab7c5d4bbfe6a3f69" archimateElement="id-2daf1f1bfe1e4901b768e37d6cfaa1bb">
+        <bounds x="330" y="397" width="180" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-cf3edc52148c4e0cb5d49f4838af3498" source="id-e80d3ac7b5e04bb2bf4b1eab9422e80e" target="id-b2da9ed5338c4d4f95024d3f41a671a5" archimateRelationship="id-45f476bb679049119c4c1c113fed9fdb">
+          <bendpoint startX="91" endX="-521" endY="-190"/>
+          <bendpoint startX="612" endY="-190"/>
+          <bendpoint startX="612" startY="157" endY="-33"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="id-d4fd7656b81a4dcc8df2b8f7d907d562" source="id-e80d3ac7b5e04bb2bf4b1eab9422e80e" target="id-2d091dc46c11431b8b00d3b570ac00b0" archimateRelationship="id-a4ae8de0b1f44866b05727bc2f85706c">
+          <bendpoint startX="91" endX="-206" endY="-196"/>
+          <bendpoint startX="91" startY="8" endX="-206" endY="-188"/>
+          <bendpoint startX="297" startY="8" endY="-188"/>
+          <bendpoint startX="297" startY="160" endY="-36"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="id-1afde421be194e8d99ccb02893ac3428" source="id-e80d3ac7b5e04bb2bf4b1eab9422e80e" target="id-2b27a05b104647058cc7af817cc86393" archimateRelationship="id-716bc3889ad24c78a6199560fa070f59">
+          <bendpoint startY="39" endX="18" endY="-156"/>
+          <bendpoint startY="150" endX="18" endY="-45"/>
+          <bendpoint startX="-18" startY="150" endY="-45"/>
+          <bendpoint startX="-18" startY="157" endY="-38"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="id-7e096863a806436eac9efc840b6b9b46" source="id-e80d3ac7b5e04bb2bf4b1eab9422e80e" target="id-90353b1500634c14bb6791299e6946bd" archimateRelationship="id-e92a9bd342c440e1af97d252ff6f4fde">
+          <bendpoint startX="-91" endX="227" endY="-195"/>
+          <bendpoint startX="-346" endX="-28" endY="-195"/>
+          <bendpoint startX="-346" startY="157" endX="-28" endY="-38"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-b2da9ed5338c4d4f95024d3f41a671a5" targetConnections="id-cf3edc52148c4e0cb5d49f4838af3498" archimateElement="id-75c08de7f6ae4965be012270e9afdbc7">
+        <bounds x="942" y="592" width="180" height="65"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-2d091dc46c11431b8b00d3b570ac00b0" targetConnections="id-d4fd7656b81a4dcc8df2b8f7d907d562" archimateElement="id-f2c5d753592346259c4e5c15b07f04aa">
+        <bounds x="612" y="595" width="210" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-0ec4c60de1c64e919c9c42c468cb6fa7" source="id-2d091dc46c11431b8b00d3b570ac00b0" target="id-7fc433d63d6843c3b36590d28e42b91d" archimateRelationship="id-367ace349f544d4f96bc06a7af233286">
+          <bendpoint startY="36" endX="-33" endY="-156"/>
+          <bendpoint startY="43" endX="-33" endY="-149"/>
+          <bendpoint startX="33" startY="43" endY="-149"/>
+          <bendpoint startX="33" startY="156" endY="-36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-eddf10c791064e5f9c6425e60a23fe61" targetConnections="id-555d9f6cf53d4b5cb6d556a315bc72b0" archimateElement="id-8d38a304b0e440bbbc9d72ea5b8791ce">
+        <bounds x="20" y="12" width="210" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-74cb61aa70b845f09331738958712f6a" source="id-eddf10c791064e5f9c6425e60a23fe61" target="id-fc6c08d906f543a9aebddaf1d9675e54" archimateRelationship="id-420b339dd3c840eb804b77ef62b6b6ac">
+          <bendpoint startX="33" startY="36" endX="-262" endY="-156"/>
+          <bendpoint startX="33" startY="192" endX="-262"/>
+          <bendpoint startX="204" startY="192" endX="-91"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="id-1cadea02e87a45a9a6bd467305e565a3" source="id-eddf10c791064e5f9c6425e60a23fe61" target="id-7fc433d63d6843c3b36590d28e42b91d" archimateRelationship="id-5d714cb9b0124eb4ba7472dd196c01bf">
+          <bendpoint startX="146" endX="-479" endY="-775"/>
+          <bendpoint startX="146" startY="775" endX="-479"/>
+          <bendpoint startX="524" startY="775" endX="-101"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-2b27a05b104647058cc7af817cc86393" targetConnections="id-1afde421be194e8d99ccb02893ac3428" archimateElement="id-1fd0db365be84db9b18f74f73f6be58a">
+        <bounds x="312" y="592" width="180" height="75"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-90353b1500634c14bb6791299e6946bd" targetConnections="id-7e096863a806436eac9efc840b6b9b46" archimateElement="id-877faf8a575243c8b564d1c6bc911cc0">
+        <bounds x="12" y="592" width="180" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-555d9f6cf53d4b5cb6d556a315bc72b0" source="id-90353b1500634c14bb6791299e6946bd" target="id-eddf10c791064e5f9c6425e60a23fe61" archimateRelationship="id-fe3d7f7c5e1749a18cbad087f982088b">
+          <bendpoint startX="28" startY="-38" endX="5" endY="544"/>
+          <bendpoint startX="28" startY="-539" endX="5" endY="43"/>
+          <bendpoint startX="-10" startY="-539" endX="-33" endY="43"/>
+          <bendpoint startX="-10" startY="-546" endX="-33" endY="36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-7fc433d63d6843c3b36590d28e42b91d" targetConnections="id-0ec4c60de1c64e919c9c42c468cb6fa7 id-1cadea02e87a45a9a6bd467305e565a3" archimateElement="id-b6270d30457a4bcea0f9106f89437b9c">
+        <bounds x="650" y="787" width="200" height="70"/>
+      </child>
+      <child xsi:type="archimate:Note" id="id-02ea92a697404947a452e15ddc86c62c">
+        <bounds x="20" y="881" width="460" height="60"/>
+        <content>Target Application: PlantGate mediates OrderSight, WorksERP, and MillOS; PromiseSheet retired.</content>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Target Technology &amp; Physical" id="id-9ac3df1bc7c74cb3b9e64899da22d03d" viewpoint="technology_usage">
+      <child xsi:type="archimate:DiagramObject" id="id-203c20fedda5430eadc2b655c1f9050a" archimateElement="id-50d698f75c9046bbb66aa7b176de154c">
+        <bounds x="240" y="20" width="320" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-04bea928f78f4b5c8e65c108c49d89b4" source="id-203c20fedda5430eadc2b655c1f9050a" target="id-18ef801dfbe44a9ea0a3e08c4e3a7c58" archimateRelationship="id-7dce4d00283443a997aa82f1b2f2f509">
+          <bendpoint startX="-161" endX="59" endY="-132"/>
+          <bendpoint startX="-220" endY="-132"/>
+          <bendpoint startX="-220" startY="94" endY="-38"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="id-34e1ff20db454545969c2355cddba35f" source="id-203c20fedda5430eadc2b655c1f9050a" target="id-fef0aff7a9124c999d664a52d4d173ad" archimateRelationship="id-0c459b358dc34fb8a66fafab0c788304">
+          <bendpoint startX="161" endX="-19" endY="-132"/>
+          <bendpoint startX="180" endY="-132"/>
+          <bendpoint startX="180" startY="94" endY="-38"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-18ef801dfbe44a9ea0a3e08c4e3a7c58" targetConnections="id-04bea928f78f4b5c8e65c108c49d89b4" archimateElement="id-24a4b2a99c01452dac15266edd8c71f7">
+        <bounds x="60" y="150" width="240" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-95d022125e5d4f4e9662e0813a1c7875" source="id-18ef801dfbe44a9ea0a3e08c4e3a7c58" target="id-bfff0575f2f64b97bc4a6b362e08df1d" archimateRelationship="id-deecb7749d524c1ea82d213cb40d675a">
+          <bendpoint startY="39" endY="-89"/>
+          <bendpoint startY="92" endY="-36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-fef0aff7a9124c999d664a52d4d173ad" targetConnections="id-34e1ff20db454545969c2355cddba35f" archimateElement="id-b481cbe6cf464e3f89dca8331625f338">
+        <bounds x="460" y="150" width="240" height="75"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-ddd650ac7f3742f29041c8edccb7c74d" source="id-fef0aff7a9124c999d664a52d4d173ad" target="id-5b84915c46b94df1a4489152107529be" archimateRelationship="id-21624aa087664c9b9c84009534c1e543">
+          <bendpoint startY="39" endY="-89"/>
+          <bendpoint startY="92" endY="-36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-bfff0575f2f64b97bc4a6b362e08df1d" targetConnections="id-95d022125e5d4f4e9662e0813a1c7875" archimateElement="id-2df32198d93247a097409134e8395ffb">
+        <bounds x="60" y="280" width="240" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-27d7009100274c20984f7fc003942c8b" source="id-bfff0575f2f64b97bc4a6b362e08df1d" target="id-30e2480ad40541dbabdf97cc19d9e60a" archimateRelationship="id-4606a2691bb54c17830a50d0a3157605">
+          <bendpoint startY="36" endY="-84"/>
+          <bendpoint startY="84" endY="-36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-5b84915c46b94df1a4489152107529be" targetConnections="id-ddd650ac7f3742f29041c8edccb7c74d" archimateElement="id-747de28d420e41e0af5851ac9766412e">
+        <bounds x="460" y="280" width="240" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-30e2480ad40541dbabdf97cc19d9e60a" targetConnections="id-27d7009100274c20984f7fc003942c8b" archimateElement="id-018f418a98964c80ab7fbb78451474f2">
+        <bounds x="60" y="400" width="240" height="70"/>
+      </child>
+      <child xsi:type="archimate:Note" id="id-0e91f3e5cfb44de6b6d82e81a1724f05">
+        <bounds x="60" y="480" width="185" height="80"/>
+        <content>Target Technology &amp; Physical: PlantGate Integration Host and Mill Floor Host inside Hatherley Works.</content>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Roadmap / Migration" id="id-8f92459144014a339c392f64161196da" viewpoint="migration">
+      <child xsi:type="archimate:Group" id="id-081ef5034b2c4335a60842418954e40b" name="Plateaus &amp; Gaps" fillColor="#F4F4F4">
+        <bounds x="20" y="20" width="1110" height="119"/>
+        <child xsi:type="archimate:DiagramObject" id="id-72413ff6d6cf47e0a4041a0442f6796a" targetConnections="id-a02a813f60964f34bd135e4cac81f7c6" archimateElement="id-0f27f522fa5f4d22a264163c4c17044e">
+          <bounds x="10" y="34" width="190" height="75"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-2a8a219eb21148da9aacccb2e24a890e" source="id-72413ff6d6cf47e0a4041a0442f6796a" target="id-5d6001c88ee5454d910b9318a25cb9e1" archimateRelationship="id-f6dc9211543440a88514ec071db41950">
+            <bendpoint startY="-91" endX="-440" endY="-91"/>
+            <bendpoint startX="440" startY="-91" endY="-91"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-fbfc4eb99e384983b752fd9ae4e39c30" archimateElement="id-28fa0d0fe24845e7842aff9399a765f1">
+          <bounds x="240" y="34" width="170" height="75"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-a02a813f60964f34bd135e4cac81f7c6" source="id-fbfc4eb99e384983b752fd9ae4e39c30" target="id-72413ff6d6cf47e0a4041a0442f6796a" archimateRelationship="id-341d4ac1b242472fae500d6abeb17107">
+            <bendpoint startX="-86" endX="134"/>
+            <bendpoint startX="-124" endX="96"/>
+          </sourceConnection>
+          <sourceConnection xsi:type="archimate:Connection" id="id-ff38527918fb4184a4b25d78cb7ae36d" source="id-fbfc4eb99e384983b752fd9ae4e39c30" target="id-5d6001c88ee5454d910b9318a25cb9e1" archimateRelationship="id-f1a3cdd59b2c4436b7dcabba68e7258d">
+            <bendpoint startX="86" endX="-134"/>
+            <bendpoint startX="124" endX="-96"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-5d6001c88ee5454d910b9318a25cb9e1" targetConnections="id-2a8a219eb21148da9aacccb2e24a890e id-ff38527918fb4184a4b25d78cb7ae36d id-8013031d21af449c8b316be05866ec79 id-014cdb5279cd40369fa2bcae1966ae68" archimateElement="id-4682306f6445442c82801b2ea29ff9ba">
+          <bounds x="450" y="34" width="190" height="75"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-2bd6eeeee5e34080825491da6e0b0c4e" source="id-5d6001c88ee5454d910b9318a25cb9e1" target="id-61540ffae2ad41a7a05c6d1baf70896c" archimateRelationship="id-1ae0ff37de504eb9b7fff5dffcc006f8">
+            <bendpoint startY="100" endX="-450" endY="100"/>
+            <bendpoint startX="450" startY="100" endY="100"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-8b23887c30944bb6ad238a0f9df2e56f" archimateElement="id-36c11936302043a887334245e92a75ef">
+          <bounds x="680" y="34" width="170" height="75"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-8013031d21af449c8b316be05866ec79" source="id-8b23887c30944bb6ad238a0f9df2e56f" target="id-5d6001c88ee5454d910b9318a25cb9e1" archimateRelationship="id-2c041affef9a45ff9496c03b9ec75d18">
+            <bendpoint startX="-86" endX="134"/>
+            <bendpoint startX="-124" endX="96"/>
+          </sourceConnection>
+          <sourceConnection xsi:type="archimate:Connection" id="id-12d81280f8094db99ac974bbf35ce6c8" source="id-8b23887c30944bb6ad238a0f9df2e56f" target="id-61540ffae2ad41a7a05c6d1baf70896c" archimateRelationship="id-a4120abe65c84e74884af69a4d9eb405">
+            <bendpoint startX="86" endX="-144"/>
+            <bendpoint startX="124" endX="-106"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-61540ffae2ad41a7a05c6d1baf70896c" targetConnections="id-2bd6eeeee5e34080825491da6e0b0c4e id-12d81280f8094db99ac974bbf35ce6c8 id-5148e62acf9049fa8a339cb7ff2d20b9 id-b3e039c7eafd453684439e2f3ef8863f" archimateElement="id-e1625845a1eb448986f7e1dd41ab25ec">
+          <bounds x="890" y="34" width="210" height="75"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:Group" id="id-c25ac7bb356145b897192e2aeb9ad9ac" name="Work packages" fillColor="#F4F4F4">
+        <bounds x="20" y="250" width="1300" height="119"/>
+        <child xsi:type="archimate:DiagramObject" id="id-a08719ae3ddf4497b4ea5d7f7497d0df" archimateElement="id-f84d90d5d68d4c788b01e873f523e508">
+          <bounds x="10" y="34" width="190" height="75"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-014cdb5279cd40369fa2bcae1966ae68" source="id-a08719ae3ddf4497b4ea5d7f7497d0df" target="id-5d6001c88ee5454d910b9318a25cb9e1" archimateRelationship="id-42371b26b4694181a2dffa688a89b0f1">
+            <bendpoint startY="-38" endX="-440" endY="192"/>
+            <bendpoint startY="-115" endX="-440" endY="115"/>
+            <bendpoint startX="470" startY="-115" endX="30" endY="115"/>
+            <bendpoint startX="470" startY="-191" endX="30" endY="39"/>
+          </sourceConnection>
+          <sourceConnection xsi:type="archimate:Connection" id="id-03159a42bdc542b2ae8cbf1361997c9b" source="id-a08719ae3ddf4497b4ea5d7f7497d0df" target="id-b0814977cc004f67ba57eefee365e67f" archimateRelationship="id-9427fda9e0b149a7bc6f8c4fd7030e29">
+            <bendpoint startX="96" endX="-124"/>
+            <bendpoint startX="134" endX="-86"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-b0814977cc004f67ba57eefee365e67f" targetConnections="id-03159a42bdc542b2ae8cbf1361997c9b" archimateElement="id-be9144b423084b4c810771d2ee00a172">
+          <bounds x="240" y="34" width="170" height="75"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-d98cc39a014a49858cb1e91890b290a8" archimateElement="id-b4669ad20712483584f71a073fcd8c46">
+          <bounds x="450" y="34" width="190" height="75"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-5148e62acf9049fa8a339cb7ff2d20b9" source="id-d98cc39a014a49858cb1e91890b290a8" target="id-61540ffae2ad41a7a05c6d1baf70896c" archimateRelationship="id-44fb1d81bfa244fd996025afabb4ff05">
+            <bendpoint startY="-47" endX="-450" endY="183"/>
+            <bendpoint startX="500" startY="-47" endX="50" endY="183"/>
+            <bendpoint startX="500" startY="-191" endX="50" endY="39"/>
+          </sourceConnection>
+          <sourceConnection xsi:type="archimate:Connection" id="id-df0ae08737cd45aebe17296fff4e7ad4" source="id-d98cc39a014a49858cb1e91890b290a8" target="id-a38ca6997a744bbf96fca6251eacd17c" archimateRelationship="id-0876c4b9c7b148ddb4b77ae24d9d4088">
+            <bendpoint startX="96" endX="-124"/>
+            <bendpoint startX="134" endX="-86"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-a38ca6997a744bbf96fca6251eacd17c" targetConnections="id-df0ae08737cd45aebe17296fff4e7ad4" archimateElement="id-40c16173a0c64df2b6906c713f57cb34">
+          <bounds x="680" y="34" width="170" height="75"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-3c43be1eed2d42ae9739d45546a6d97f" archimateElement="id-b2ebfead518247b588745d5412ea1dc4">
+          <bounds x="890" y="34" width="180" height="75"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-b3e039c7eafd453684439e2f3ef8863f" source="id-3c43be1eed2d42ae9739d45546a6d97f" target="id-61540ffae2ad41a7a05c6d1baf70896c" archimateRelationship="id-fffe1b2cea3349208c44706dbc411051">
+            <bendpoint startY="-38" endX="-15" endY="192"/>
+            <bendpoint startY="-114" endX="-15" endY="116"/>
+            <bendpoint startX="-35" startY="-114" endX="-50" endY="116"/>
+            <bendpoint startX="-35" startY="-191" endX="-50" endY="39"/>
+          </sourceConnection>
+          <sourceConnection xsi:type="archimate:Connection" id="id-654de2f2aad44f669957ca57890559df" source="id-3c43be1eed2d42ae9739d45546a6d97f" target="id-f607822609fa455e96f194001341ecee" archimateRelationship="id-e5a22c7a49a84e3fa1ecdc0697671c31">
+            <bendpoint startX="91" endX="-129"/>
+            <bendpoint startX="129" endX="-91"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-f607822609fa455e96f194001341ecee" targetConnections="id-654de2f2aad44f669957ca57890559df" archimateElement="id-a7d8b95e369f45ef9020d1ad3d88c940">
+          <bounds x="1110" y="34" width="180" height="75"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:Note" id="id-c307291ed7224a40920a7734332341d9">
+        <bounds x="20" y="379" width="185" height="80"/>
+        <content>Roadmap / Migration: Baseline -> Transition -> Target plateaus realized by WP-1..WP-3.</content>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Target Layered Overview" id="id-40a7ca0515f44a54bd461685c0863dea" viewpoint="layered">
+      <child xsi:type="archimate:DiagramObject" id="id-49e2c5fa0e104875afcf06e67a3f3f7a" targetConnections="id-0526072d4b2d4e5a81c2d969e6b6e12f" archimateElement="id-fadd04d40e6340c7bcb47822dac5cc3e">
+        <bounds x="20" y="20" width="240" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-285431c277df48eea9196e86cd74993f" targetConnections="id-5daca6ec7f474e8db93ea7398ffac8db" archimateElement="id-87359a16d4444c95888b47359e6054cc">
+        <bounds x="340" y="20" width="260" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-9165787bbe6440b1922efe3e7463a2c0" targetConnections="id-58762572e38e4a76a7bce706e2615adb" archimateElement="id-0fd82ad6d61048a7b04cfac8b228e0a8">
+        <bounds x="180" y="150" width="240" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-5daca6ec7f474e8db93ea7398ffac8db" source="id-9165787bbe6440b1922efe3e7463a2c0" target="id-285431c277df48eea9196e86cd74993f" archimateRelationship="id-4511b1ab21af4144a5975e97b3ddfe14">
+          <bendpoint startX="121" endX="-49" endY="130"/>
+          <bendpoint startX="170" endY="130"/>
+          <bendpoint startX="170" startY="-94" endY="36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-16fab8dc6b2141d9a5fe98ef406882fb" archimateElement="id-79b1200843b447bead5e9d189148ba3a">
+        <bounds x="180" y="280" width="240" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-58762572e38e4a76a7bce706e2615adb" source="id-16fab8dc6b2141d9a5fe98ef406882fb" target="id-9165787bbe6440b1922efe3e7463a2c0" archimateRelationship="id-5f0ab9bc06b144729c0470202706e6aa">
+          <bendpoint startY="-36" endY="94"/>
+          <bendpoint startY="-94" endY="36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-ede80f4e7dc54257b53a0ef0004b289c" archimateElement="id-2daf1f1bfe1e4901b768e37d6cfaa1bb">
+        <bounds x="180" y="410" width="240" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-72fa8e2001174c5f8bd947b33670fe57" archimateElement="id-24a4b2a99c01452dac15266edd8c71f7">
+        <bounds x="180" y="540" width="240" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-05d94c8a349f445c974c83172a26692e" targetConnections="id-7d65fbf36f724c48b829854c60348bc9" archimateElement="id-e1625845a1eb448986f7e1dd41ab25ec">
+        <bounds x="520" y="150" width="240" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-0526072d4b2d4e5a81c2d969e6b6e12f" source="id-05d94c8a349f445c974c83172a26692e" target="id-49e2c5fa0e104875afcf06e67a3f3f7a" archimateRelationship="id-4054ceb2bac0407087f7ff08aef21ede">
+          <bendpoint startY="-65" endX="500" endY="65"/>
+          <bendpoint startX="-500" startY="-65" endY="65"/>
+          <bendpoint startX="-500" startY="-94" endY="36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-4dc9f2b393714775a4b95e26b8c4bd13" archimateElement="id-b4669ad20712483584f71a073fcd8c46">
+        <bounds x="520" y="280" width="240" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-7d65fbf36f724c48b829854c60348bc9" source="id-4dc9f2b393714775a4b95e26b8c4bd13" target="id-05d94c8a349f445c974c83172a26692e" archimateRelationship="id-44fb1d81bfa244fd996025afabb4ff05">
+          <bendpoint startY="-36" endY="94"/>
+          <bendpoint startY="-94" endY="36"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:Note" id="id-6258cdf7e3c54799a5cafb60fa625b3a">
+        <bounds x="20" y="620" width="185" height="80"/>
+        <content>Target Layered Overview: 6-tier vertical traceability from Motivation to Migration.</content>
+      </child>
+    </element>
+  </folder>
+</archimate:model>
