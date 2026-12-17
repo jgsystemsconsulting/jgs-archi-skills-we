@@ -3,9 +3,12 @@
 
 # How to run
 
-This checkout holds models and sequenced pastes. The skill pack is
-[jgs-archi-skills](https://github.com/jgsystemsconsulting/jgs-archi-skills).
-The plugin is [jgs-archi-mcp](https://github.com/jgsystemsconsulting/jgs-archi-mcp).
+This checkout holds models and sequenced pastes. The 14-skill pack is
+[jgs-archi-skills](https://github.com/jgsystemsconsulting/jgs-archi-skills)
+([site](https://jgsystemsconsulting.github.io/jgs-archi-skills/)).
+The Bridge plugin (`v1.1.0`, 74 tools, 15 resources, ArchiMate 3.2) is
+[jgs-archi-mcp](https://github.com/jgsystemsconsulting/jgs-archi-mcp)
+([site](https://jgsystemsconsulting.github.io/jgs-archi-mcp/)).
 Do not copy those into this repo.
 
 Two tracks. Looking at a finished model does not need an agent. Replaying a
@@ -19,16 +22,21 @@ job does.
 3. Open the five views under Views. Freeze: OrderSight and MillOS stay
    separate; rolling equipment sits on the mill-floor node; no work packages.
 
+Target and Migration (Hatherley): open `models/hatherley-plate-target.archimate`
+(**Hatherley Plate Ltd**). Seven views exercise all 12 specialists,
+Implementation and Migration (`Plateau`, `Gap`, `WorkPackage`, `Deliverable`,
+`ImplementationEvent`), and a brownfield change replay.
+
 Moorfield: open `models/moorfield-range.archimate` (**Hawker Range Systems
 Ltd**). Freeze: RangePlan, AirStack, and GroundOS stay separate; launch
-equipment sits on the range-floor node. Do not treat the range model as a
-SysML airframe.
+equipment sits on the range-floor node. SysML airframe and payload design stays
+off this ArchiMate canvas.
 
 Do not open a `.seed.archimate` file unless you are wiping a failed replay.
 
 ## Replay a job
 
-Needs the skill pack and a running JGS Archi Bridge
+Needs the 14-skill pack and a running JGS Archi Bridge `v1.1.0`
 (`http://127.0.0.1:18090/mcp`).
 
 1. Open the working model for that example. Confirm the Bridge
@@ -37,9 +45,9 @@ Needs the skill pack and a running JGS Archi Bridge
 2. Open a diagram editor (even an empty view) before the first mutate.
    Otherwise the Bridge returns `MUTATION_FAILED` on the UI thread.
 3. If that error still appears: MCP Server, Stop, then Start.
-4. Paste one fence from `prompts/` or `prompts/moorfield/`. Copy only the
-   fenced block. Approve, revise, or abort the View Plan. Nothing is written
-   until yes.
+4. Paste one fence from `prompts/` (mill as-is), `prompts/target/` (target
+   and brownfield), or `prompts/moorfield/` (range). Copy only the fenced
+   block. Approve, revise, or abort the View Plan. Nothing is written until yes.
 5. After a passed job: File, Save in Archi, then commit the working
    `.archimate`. The Bridge has no save tool. Closing Archi without Save
    loses the run.
@@ -83,10 +91,16 @@ afterwards; replay restarts at job 01.
    tree, Close Model). Do not save the failed run.
 2. From the repo root, copy the matching seed over the working file.
 
-   Mill:
+   Mill (As-Is):
 
    ```bash
    cp models/hatherley-plate.seed.archimate models/hatherley-plate.archimate
+   ```
+
+   Mill (Target and Migration):
+
+   ```bash
+   cp models/hatherley-plate-target.seed.archimate models/hatherley-plate-target.archimate
    ```
 
    Range:
@@ -96,7 +110,8 @@ afterwards; replay restarts at job 01.
    ```
 
    PowerShell: `Copy-Item <seed> <working> -Force` with the same two paths.
-3. Open the working file (`models/hatherley-plate.archimate` or
+3. Open the working file (`models/hatherley-plate.archimate`,
+   `models/hatherley-plate-target.archimate`, or
    `models/moorfield-range.archimate`), not the seed.
 4. Confirm the Bridge `get-model-info` name before the first paste:
    **Hatherley Plate Ltd** for the mill, **Hawker Range Systems Ltd** for the
