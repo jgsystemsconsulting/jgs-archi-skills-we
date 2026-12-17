@@ -1,0 +1,54 @@
+{
+  "qa": {
+    "work_package_count": 0,
+    "node_count": 3,
+    "facility_count": 2,
+    "equipment_count": 1,
+    "application_component_count": 5,
+    "ordersight_millos_distinct": true,
+    "forbidden_names": [],
+    "evidence_first_line_ok": true,
+    "doc_not_name_only": true,
+    "view_name": "Technology and Physical",
+    "viewpoint_used": "technology_usage",
+    "node_names": [
+      "Mill floor node",
+      "On-prem app server",
+      "PlantGate node"
+    ],
+    "facility_names": [
+      "Comms room",
+      "Plate mill building"
+    ],
+    "equipment_names": [
+      "Rolling equipment"
+    ],
+    "app_names": [
+      "MillOS",
+      "OrderSight",
+      "PlantGate",
+      "PromiseSheet",
+      "WorksERP"
+    ],
+    "apps": {
+      "MillOS": "id-e74300558c24411c9ca9cf76c2d9ecd6",
+      "WorksERP": "id-45a53e69f46a4c80a0e8bcb81ba24cf9",
+      "PromiseSheet": "id-d5dab10f11a04eedb0ba9532bd2940b1",
+      "OrderSight": "id-b8e160d2c6d24f34badc02f1b6ae6c6f",
+      "PlantGate": "id-d0698a626afc460d8de1493b05a421e6"
+    },
+    "validate_model_errors": 0,
+    "validate_model_issues": 20
+  },
+  "pass_checks": {
+    "view_named_technology_and_physical": true,
+    "facility_or_equipment_assigned_to_node": true,
+    "ordersight_millos_separate": true,
+    "work_package_count_0": true,
+    "no_forbidden_systems": true,
+    "evidence_ok": true,
+    "doc_not_name_only": true,
+    "model_as_is": true,
+    "layout_ok": true
+  }
+}

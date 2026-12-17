@@ -81,6 +81,30 @@ REQUIRED = [
     "prompts/moorfield/03-operations.md",
     "prompts/moorfield/04-application.md",
     "prompts/moorfield/05-technology-closeout.md",
+    "models/hatherley-plate-target.archimate",
+    "models/hatherley-plate-target.seed.archimate",
+    "docs/runs/job-05-qa.json",
+    "docs/runs/job-05-docs-coverage.json",
+    "docs/runs/moorfield/job-01-motivation-overview.png",
+    "docs/runs/moorfield/job-02-capability-map.png",
+    "docs/runs/moorfield/job-03-range-operations.png",
+    "docs/runs/moorfield/job-04-application-support.png",
+    "docs/runs/moorfield/job-05-technology-and-physical.png",
+    "docs/runs/target/01-target-motivation.png",
+    "docs/runs/target/02-target-capability-value-stream.png",
+    "docs/runs/target/03-target-business.png",
+    "docs/runs/target/04-target-application.png",
+    "docs/runs/target/05-target-technology-physical.png",
+    "docs/runs/target/06-roadmap-migration.png",
+    "docs/runs/target/07-target-layered-overview.png",
+    "docs/runs/target/brownfield-impact.json",
+    "docs/runs/target/brownfield-refusal.md",
+    "docs/runs/target/brownfield-qa.json",
+    "docs/runs/target/brownfield-after.png",
+    "prompts/target/README.md",
+    "prompts/target/record.md",
+    "prompts/target/01-target-migration.md",
+    "prompts/target/02-brownfield-replay.md",
 ]
 for f in REQUIRED:
     if not pathlib.Path(f).is_file():
@@ -159,6 +183,24 @@ for label, (path, pattern) in VERSION_SOURCES.items():
     versions[label] = m.group(1) if m else None
 if None in versions.values() or len(set(versions.values())) != 1:
     fails.append(f"version mismatch across sources: {versions}")
+else:
+    expected_ver = next(iter(versions.values()))
+    readme_txt = pathlib.Path("README.md").read_text(encoding="utf-8")
+    if f"version-{expected_ver}-" not in readme_txt or f"Version {expected_ver}" not in readme_txt:
+        fails.append(f"README.md missing badge/alt for version {expected_ver}")
+    ri_txt = pathlib.Path("RELEASE-INFO.txt").read_text(encoding="utf-8")
+    m_built = re.search(r"^Built:\s*(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}:\d{2}Z$", ri_txt, re.M)
+    m_tag = re.search(r"^Tag:\s*(v\d+\.\d+\.\d+)$", ri_txt, re.M)
+    if not m_built:
+        fails.append("RELEASE-INFO.txt missing valid UTC ISO-8601 Built line")
+    if not m_tag or m_tag.group(1) != f"v{expected_ver}":
+        fails.append(f"RELEASE-INFO.txt Tag mismatch: expected v{expected_ver}")
+    cit_txt = pathlib.Path("CITATION.cff").read_text(encoding="utf-8")
+    m_date = re.search(r'^date-released:\s*["\']?(\d{4}-\d{2}-\d{2})["\']?$', cit_txt, re.M)
+    if not m_date:
+        fails.append("CITATION.cff missing date-released YYYY-MM-DD")
+    elif m_built and m_date.group(1) != m_built.group(1):
+        fails.append(f"CITATION.cff date-released {m_date.group(1)} != RELEASE-INFO.txt Built date {m_built.group(1)}")
 
 # Mirror: .github/workflows/validate.yml step "ArchiMate product content". Edit both.
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
@@ -188,6 +230,16 @@ FREEZE = {
 SEEDS = {
     "models/moorfield-range.seed.archimate": "models/moorfield-range.archimate",
     "models/hatherley-plate.seed.archimate": "models/hatherley-plate.archimate",
+    "models/hatherley-plate-target.seed.archimate": "models/hatherley-plate-target.archimate",
+}
+TARGET_VIEW_NAMES = {
+    "Target Motivation",
+    "Target Capability & Value Stream",
+    "Target Business Architecture",
+    "Target Application & Integration",
+    "Target Technology & Physical",
+    "Roadmap / Migration",
+    "Target Layered Overview",
 }
 
 
@@ -227,6 +279,23 @@ for f, expected in EXPECTED_VIEWS.items():
     for name in FREEZE[f]:
         if name not in apps:
             fails.append(f"{f}: freeze application missing: {name}")
+
+target_root = parse_model("models/hatherley-plate-target.archimate")
+if target_root is not None:
+    t_els = list(target_root.iter("element"))
+    t_views = {e.get("name") for e in t_els if e.get(XSI, "").endswith(VIEW_SUFFIXES)}
+    if t_views != TARGET_VIEW_NAMES:
+        fails.append(f"models/hatherley-plate-target.archimate: views mismatch {sorted(t_views)}")
+    if not any(e.get(XSI) == "archimate:WorkPackage" for e in t_els):
+        fails.append("models/hatherley-plate-target.archimate: expected archimate:WorkPackage > 0")
+    if not any(e.get(XSI) == "archimate:Plateau" for e in t_els):
+        fails.append("models/hatherley-plate-target.archimate: expected archimate:Plateau > 0")
+    t_apps = {e.get("name") for e in t_els if e.get(XSI) == "archimate:ApplicationComponent"}
+    for name in ("OrderSight", "MillOS", "WorksERP", "PlantGate"):
+        if name not in t_apps:
+            fails.append(f"models/hatherley-plate-target.archimate: application missing: {name}")
+    if "PromiseSheet" in t_apps:
+        fails.append("models/hatherley-plate-target.archimate: PromiseSheet must be retired")
 
 for seed, model in SEEDS.items():
     root = parse_model(seed)

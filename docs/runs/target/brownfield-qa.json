@@ -1,0 +1,25 @@
+{
+  "before_counts": {
+    "elementCount": 45,
+    "relationshipCount": 51,
+    "viewCount": 7
+  },
+  "after_counts": {
+    "elementCount": 45,
+    "relationshipCount": 51,
+    "viewCount": 7
+  },
+  "reused_ids": {
+    "payload_id": "id-b6270d30457a4bcea0f9106f89437b9c",
+    "sync_id": "id-f2c5d753592346259c4e5c15b07f04aa"
+  },
+  "sync_element_type": "ApplicationFunction",
+  "validate_model_errors": 0,
+  "validate_model_issues": 31,
+  "view_layout": {
+    "viewId": "id-a52b732ec22c4d5a8da189a784bad122",
+    "overallRating": "excellent",
+    "edgeCrossingCount": 3,
+    "overlapCount": 0
+  }
+}

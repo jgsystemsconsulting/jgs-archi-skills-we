@@ -3,7 +3,7 @@
 
 # Sequenced jobs (Moorfield Range)
 
-Paste one job at a time into ZCode. Copy only the fenced block. Specialists
+Paste one job at a time into your coding agent. Copy only the fenced block. Specialists
 stay orchestrator-dispatched. The orchestrator still stops at the View Plan
 gate.
 

@@ -63,7 +63,15 @@ Moorfield Range (Hawker Range Systems Ltd) is the same method with aerospace
 and defence nouns. Open `models/moorfield-range.archimate`. Do not model the
 air vehicle as product structure. SysML stays off this canvas.
 
-Replay: paste a fence from `prompts/` (mill) or `prompts/moorfield/` (range)
+Companion Target and Migration walk: open
+`models/hatherley-plate-target.archimate` (built from
+`models/hatherley-plate-target.seed.archimate`). Seven views exercise all 12
+specialists, Implementation and Migration (`Plateau`, `Gap`, `WorkPackage`,
+`Deliverable`, `ImplementationEvent`), and a brownfield change replay
+(`prompts/target/`, PNGs under `docs/runs/target/`).
+
+Replay: paste a fence from `prompts/` (mill), `prompts/moorfield/` (range), or
+`prompts/target/` (target and brownfield replay)
 into an agent that has the skill pack. Specialists stay
 orchestrator-dispatched. Nothing mutates until you approve the View Plan.
 Confirm `get-model-info` names the model you meant. Open a diagram editor

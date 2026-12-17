@@ -1,0 +1,175 @@
+{
+  "affected_views": [
+    {
+      "id": "id-3466b689d3c6477391617d76540ab0a3",
+      "name": "Target Business Architecture"
+    },
+    {
+      "id": "id-40a7ca0515f44a54bd461685c0863dea",
+      "name": "Target Layered Overview"
+    },
+    {
+      "id": "id-4e3130b59e8143edaf43ad687d0d8f83",
+      "name": "Target Motivation"
+    },
+    {
+      "id": "id-8f92459144014a339c392f64161196da",
+      "name": "Roadmap / Migration"
+    },
+    {
+      "id": "id-9ac3df1bc7c74cb3b9e64899da22d03d",
+      "name": "Target Technology & Physical"
+    },
+    {
+      "id": "id-a52b732ec22c4d5a8da189a784bad122",
+      "name": "Target Application & Integration"
+    },
+    {
+      "id": "id-b848c545989f4296b40040b3b5dd54f2",
+      "name": "Target Capability & Value Stream"
+    }
+  ],
+  "affected_elements": [
+    {
+      "id": "id-018f418a98964c80ab7fbb78451474f2",
+      "name": "PlantGate Sync Service Image",
+      "type": "Artifact"
+    },
+    {
+      "id": "id-0fd82ad6d61048a7b04cfac8b228e0a8",
+      "name": "Canonical Order Identity",
+      "type": "Capability"
+    },
+    {
+      "id": "id-17742150c3fe4e1fb38dc4fe95b5f45c",
+      "name": "Integration Lead",
+      "type": "Stakeholder"
+    },
+    {
+      "id": "id-24a4b2a99c01452dac15266edd8c71f7",
+      "name": "PlantGate Integration Host",
+      "type": "Node"
+    },
+    {
+      "id": "id-28fa0d0fe24845e7842aff9399a765f1",
+      "name": "Gap: Missing Canonical Order Key",
+      "type": "Gap"
+    },
+    {
+      "id": "id-2daf1f1bfe1e4901b768e37d6cfaa1bb",
+      "name": "PlantGate",
+      "type": "ApplicationComponent"
+    },
+    {
+      "id": "id-40c16173a0c64df2b6906c713f57cb34",
+      "name": "PlantGate Sync Adapter",
+      "type": "Deliverable"
+    },
+    {
+      "id": "id-4682306f6445442c82801b2ea29ff9ba",
+      "name": "Transition: PlantGate Order Sync",
+      "type": "Plateau"
+    },
+    {
+      "id": "id-562e8a6cb9984a36a1d72a7c7a101c28",
+      "name": "Order Promise",
+      "type": "Capability"
+    },
+    {
+      "id": "id-75c08de7f6ae4965be012270e9afdbc7",
+      "name": "PlantGate Order API",
+      "type": "ApplicationInterface"
+    },
+    {
+      "id": "id-79b1200843b447bead5e9d189148ba3a",
+      "name": "Capture Canonical Order",
+      "type": "BusinessProcess"
+    },
+    {
+      "id": "id-87359a16d4444c95888b47359e6054cc",
+      "name": "OrderSight publishes canonical order ID via PlantGate",
+      "type": "Requirement"
+    },
+    {
+      "id": "id-882942e0f49e4689907ed76816a02419",
+      "name": "Sales and plant answer on-mill-this-week without PromiseSheet",
+      "type": "Outcome"
+    },
+    {
+      "id": "id-8d38a304b0e440bbbc9d72ea5b8791ce",
+      "name": "Mill Schedule Status Service",
+      "type": "ApplicationService"
+    },
+    {
+      "id": "id-b6270d30457a4bcea0f9106f89437b9c",
+      "name": "Order Identity Payload",
+      "type": "DataObject"
+    },
+    {
+      "id": "id-be9144b423084b4c810771d2ee00a172",
+      "name": "Canonical Order Schema",
+      "type": "Deliverable"
+    },
+    {
+      "id": "id-e1625845a1eb448986f7e1dd41ab25ec",
+      "name": "Target: Canonical Order Identity",
+      "type": "Plateau"
+    },
+    {
+      "id": "id-f0fb84fcbb9e4b108e480696cb510eed",
+      "name": "Order Promise Service",
+      "type": "BusinessService"
+    },
+    {
+      "id": "id-f2c5d753592346259c4e5c15b07f04aa",
+      "name": "Order Identity Sync Service",
+      "type": "ApplicationService"
+    },
+    {
+      "id": "id-f814aaf7c6a24b6d98ab5a221ab90d2f",
+      "name": "Order Coordinator",
+      "type": "BusinessRole"
+    },
+    {
+      "id": "id-f84d90d5d68d4c788b01e873f523e508",
+      "name": "WP-1: Deploy PlantGate Order API",
+      "type": "WorkPackage"
+    },
+    {
+      "id": "id-fadd04d40e6340c7bcb47822dac5cc3e",
+      "name": "Single order identity from promise to rolling",
+      "type": "Goal"
+    },
+    {
+      "id": "id-fc7a216e044247dcbc9c62df0f286ae0",
+      "name": "Canonical Order Record",
+      "type": "BusinessObject"
+    }
+  ],
+  "regenerate_scope": [
+    "id-3466b689d3c6477391617d76540ab0a3",
+    "id-40a7ca0515f44a54bd461685c0863dea",
+    "id-4e3130b59e8143edaf43ad687d0d8f83",
+    "id-8f92459144014a339c392f64161196da",
+    "id-9ac3df1bc7c74cb3b9e64899da22d03d",
+    "id-a52b732ec22c4d5a8da189a784bad122",
+    "id-b848c545989f4296b40040b3b5dd54f2"
+  ],
+  "must_reuse_element_ids": [
+    "id-0fd82ad6d61048a7b04cfac8b228e0a8",
+    "id-24a4b2a99c01452dac15266edd8c71f7",
+    "id-2daf1f1bfe1e4901b768e37d6cfaa1bb",
+    "id-79b1200843b447bead5e9d189148ba3a",
+    "id-87359a16d4444c95888b47359e6054cc",
+    "id-b4669ad20712483584f71a073fcd8c46",
+    "id-e1625845a1eb448986f7e1dd41ab25ec",
+    "id-fadd04d40e6340c7bcb47822dac5cc3e"
+  ],
+  "exclusions": [
+    "Do not delete shared structure to refresh visuals",
+    "Do not recreate elements listed in must_reuse_element_ids",
+    "Do not auto-apply NL changes without user confirmation (NG-3)"
+  ],
+  "notes": [],
+  "change_note": "Refactor Order Identity Sync Service in Target Application & Integration to an ApplicationFunction and rename Order Identity Payload to Canonical Order Event Payload without duplicating PlantGate."
+}
