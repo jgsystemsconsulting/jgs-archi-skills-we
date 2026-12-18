@@ -8,6 +8,8 @@ Single-source history for jgs-archi-skills-we. Tags are three-component semver
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
 - Re-laid out `Motivation Overview` in Moorfield Range (`models/moorfield-range.archimate`) and Hatherley As-Is (`models/hatherley-plate.archimate`) to `excellent` (`0` crossings, `0` overlaps).
 - Added Hatherley As-Is QA and docs-coverage JSON parity (`docs/runs/job-05-qa.json`, `docs/runs/job-05-docs-coverage.json`).
 - Added companion Hatherley Target and Migration model (`models/hatherley-plate-target.archimate`, seed `models/hatherley-plate-target.seed.archimate`), 7 views covering all 12 specialists, exported PNGs (`docs/runs/target/`), and sequenced prompts (`prompts/target/`).
