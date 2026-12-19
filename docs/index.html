@@ -1,92 +1,76 @@
 <!doctype html>
-<!-- Copyright (c) 2026 JG Systems Consulting Ltd. Source: https://github.com/jgsystemsconsulting/jgs-archi-skills-we. See LICENSE. -->
-<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Copyright (c) 2026 JG Systems Consulting Ltd. See LICENSE. -->
+<!-- Built from the jgs-site-template shell: edit site.config.json, run tools/build.py. -->
+<!-- SPDX-License-Identifier: MIT -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>JGS Archi Skills Worked Examples: SOAM worked examples in Archi</title>
+<title>JGS Archi Skills Worked Examples: SOAM in Archi</title>
 <meta name="description" content="Two author-run SOAM worked examples in Archi: a UK plate mill and a training UAS range. Open the models, walk the five views, or replay a paste-fenced job.">
 <link rel="canonical" href="https://jgsystemsconsulting.github.io/jgs-archi-skills-we/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css?v=20261120a">
+
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jgsystemsconsulting.github.io/jgs-archi-skills-we/">
-<meta property="og:title" content="JGS Archi Skills Worked Examples: SOAM worked examples in Archi">
+<meta property="og:title" content="JGS Archi Skills Worked Examples">
 <meta property="og:description" content="Two author-run SOAM worked examples in Archi: a UK plate mill and a training UAS range. Open the models, walk the five views, or replay a paste-fenced job.">
 <meta property="og:image" content="https://jgsystemsconsulting.github.io/jgs-archi-skills-we/title-card.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JGS Archi Skills Worked Examples">
-<meta name="twitter:description" content="Two author-run SOAM worked examples in Archi: a UK plate mill and a training UAS range.">
+<meta name="twitter:description" content="Two author-run SOAM worked examples in Archi: a UK plate mill and a training UAS range. Open the models, walk the five views, or replay a paste-fenced job.">
 <meta name="twitter:image" content="https://jgsystemsconsulting.github.io/jgs-archi-skills-we/title-card.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JGS Archi Skills Worked Examples","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.3.0","license":"https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/LICENSE","url":"https://jgsystemsconsulting.github.io/jgs-archi-skills-we/","codeRepository":"https://github.com/jgsystemsconsulting/jgs-archi-skills-we","author":{"@type":"Organization","name":"JG Systems Consulting Ltd"}}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JGS Archi Skills Worked Examples", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "softwareVersion": "0.3.0", "license": "https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/LICENSE", "url": "https://jgsystemsconsulting.github.io/jgs-archi-skills-we/", "codeRepository": "https://github.com/jgsystemsconsulting/jgs-archi-skills-we", "author": {"@type": "Organization", "name": "JG Systems Consulting Ltd"}}
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="masthead"><div class="wrap">
+<header class="masthead"><div class="wrap">
   <span>CLASSIFICATION: <b>PUBLIC</b></span>
   <span>LICENCE: <b>MPL-2.0</b></span>
   <span>DOC-ID: <b>JGS-ARCHI-SKILLS-WE</b></span>
-  <span>REV <b>0.3.0</b></span>
-</div></div>
+  <span>REV: <b>0.3.0</b></span>
+</div></header>
 
-<header class="site-header">
-  <nav aria-label="Main" class="site-nav wrap">
-    <a class="brand" href="index.html" aria-label="JG Systems Consulting home"><img src="images/jgs-emblem.png" alt="" width="32" height="32"><span class="brand-wordmark">JG SYSTEMS</span></a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
-      <svg class="icon-open" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1 4H17M1 9H17M1 14H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <svg class="icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="display:none"><path d="M1 1L17 17M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-    </button>
-    <div id="nav-panel" class="nav-panel">
-      <ul class="nav-links">
-        <li><a href="https://jgsystemsconsulting.github.io/jgs-archi-skills/">Skills</a></li>
-        <li><a href="https://jgsystemsconsulting.github.io/jgs-archi-mcp/">Bridge</a></li>
-        <li><a href="https://www.jgsystemsconsulting.com/">JG Systems</a></li>
-        <li><a href="https://github.com/jgsystemsconsulting/jgs-archi-skills-we">Repository</a></li>
-      </ul>
-      <div class="nav-drawer-sections">
-        <span class="label">On this page</span>
-        <a href="#what">What it is</a>
-        <a href="#views">Views</a>
-        <a href="#target">Target</a>
-        <a href="#range">Range</a>
-        <a href="#install">Install</a>
-        <a href="#replay">Replay</a>
-      </div>
-    </div>
-  </nav>
-</header>
+<nav class="site" aria-label="Site"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="JG Systems Consulting Ltd home"><img src="images/jgs-emblem.png" alt="" width="36" height="36"></a>
+      <a href="#what">What it is</a>
+    <a href="#views">Views</a>
+    <a href="#target">Target</a>
+    <a href="#range">Range</a>
+    <a href="#install">Install</a>
+    <a href="#replay">Replay</a>
+  <div class="nav-actions">
+    <a class="btn btn-primary nav-gh" href="https://github.com/jgsystemsconsulting/jgs-archi-skills-we">GitHub <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</div></nav>
 
-<main id="main">
+<main>
 <div class="hero"><div class="wrap">
   <h1>JGS Archi Skills Worked Examples</h1>
-  <p>Worked examples for <a href="https://github.com/jgsystemsconsulting/jgs-archi-skills">jgs-archi-skills</a>. Two fictional SOAM runs live in Archi: a UK plate mill, and a training UAS range. Open the mill model. Archi stays the system of record.</p>
-  <p class="sub">These are author-run frozen briefs, not client engagements. No speedup claim.</p>
-  <div class="cta">
+  <div class="hero-grid">
+  <div class="hero-copy">
+    <p>Worked examples for <a href="https://github.com/jgsystemsconsulting/jgs-archi-skills">jgs-archi-skills</a>. Two fictional SOAM runs live in Archi: a UK plate mill, and a training UAS range. Open the mill model. Archi stays the system of record.</p>
+    <p class="sub">These are author-run frozen briefs, not client engagements. No speedup claim.</p>
+    <div class="cta">
     <a class="btn btn-primary" href="#install">Open the model <span aria-hidden="true">&rarr;</span></a>
-    <a class="btn btn-ghost" href="#replay">Replay a job <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="#replay">Replay a job <span aria-hidden="true">&rarr;</span></a>
+    </div>
   </div>
-  <figure style="margin-top:2.5rem">
-    <img src="title-card.png" alt="Skill overview card: jgs-archi-skills-we, two SOAM worked examples for jgs-archi-skills modelled in Archi" style="width:100%;height:auto;border:1px solid var(--line)">
-  </figure>
+  <div class="hero-media">
+    <a href="https://github.com/jgsystemsconsulting/jgs-archi-skills-we" aria-label="JGS Archi Skills Worked Examples on GitHub">
+      <img src="title-card.png?v=5" alt="JGS Archi Skills Worked Examples overview card" width="1280" height="720">
+    </a>
+  </div>
+  </div>
 </div></div>
-
-<nav class="section-nav" aria-label="On this page"><div class="wrap">
-  <span class="label">Sections</span>
-  <a href="#what">What it is</a>
-  <a href="#views">Views</a>
-  <a href="#target">Target</a>
-  <a href="#range">Range</a>
-  <a href="#install">Install</a>
-  <a href="#replay">Replay</a>
-</div></nav>
 
 <section id="what"><div class="wrap">
   <div class="shead"><span class="label">&sect;01 &middot; What it is</span><h2>Finished models, not slideware</h2></div>
@@ -111,48 +95,24 @@
       <tr><td><code>Technology and Physical</code></td><td>Rolling equipment assigned to the mill-floor node.</td></tr>
     </tbody>
   </table>
-  <figure style="margin-top:1.5rem">
-    <img src="runs/job-01-motivation-overview.png" alt="Motivation Overview view: OrderSight must not swallow MillOS" style="width:100%;height:auto">
-    <figcaption>Motivation Overview. Constraint: OrderSight must not swallow MillOS.</figcaption>
-  </figure>
-  <figure style="margin-top:1.5rem">
-    <img src="runs/job-02-capability-map.png" alt="Capability Map: Promise, Order, Mill schedule, Collect" style="width:100%;height:auto">
-    <figcaption>Capability Map. Promise, Order, Mill schedule, Collect.</figcaption>
-  </figure>
-  <figure style="margin-top:1.5rem">
-    <img src="runs/job-03-production-operations.png" alt="Production Operations: shop-floor chain, no applications on this view" style="width:100%;height:auto">
-    <figcaption>Production Operations. Shop-floor chain. No applications on this view.</figcaption>
-  </figure>
-  <figure style="margin-top:1.5rem">
-    <img src="runs/job-04-application-support.png" alt="Application Support: MillOS, WorksERP, PromiseSheet, OrderSight, PlantGate stay distinct" style="width:100%;height:auto">
-    <figcaption>Application Support. MillOS, WorksERP, PromiseSheet, OrderSight, PlantGate stay distinct.</figcaption>
-  </figure>
-  <figure style="margin-top:1.5rem">
-    <img src="runs/job-05-technology-and-physical.png" alt="Technology and Physical: rolling equipment assigned to the mill-floor node" style="width:100%;height:auto">
-    <figcaption>Technology and Physical. Rolling equipment assigned to the mill-floor node.</figcaption>
-  </figure>
+  <figure class="figure"><img src="runs/job-01-motivation-overview.png" alt="Motivation Overview view: OrderSight must not swallow MillOS"><figcaption>Motivation Overview. Constraint: OrderSight must not swallow MillOS.</figcaption></figure>
+  <figure class="figure"><img src="runs/job-02-capability-map.png" alt="Capability Map: Promise, Order, Mill schedule, Collect"><figcaption>Capability Map. Promise, Order, Mill schedule, Collect.</figcaption></figure>
+  <figure class="figure"><img src="runs/job-03-production-operations.png" alt="Production Operations: shop-floor chain, no applications on this view"><figcaption>Production Operations. Shop-floor chain. No applications on this view.</figcaption></figure>
+  <figure class="figure"><img src="runs/job-04-application-support.png" alt="Application Support: MillOS, WorksERP, PromiseSheet, OrderSight, PlantGate stay distinct"><figcaption>Application Support. MillOS, WorksERP, PromiseSheet, OrderSight, PlantGate stay distinct.</figcaption></figure>
+  <figure class="figure"><img src="runs/job-05-technology-and-physical.png" alt="Technology and Physical: rolling equipment assigned to the mill-floor node"><figcaption>Technology and Physical. Rolling equipment assigned to the mill-floor node.</figcaption></figure>
 </div></section>
 
 <section id="target"><div class="wrap">
-  <div class="shead"><span class="label">&sect;03 &middot; Target &amp; Migration</span><h2>Hatherley Plate Target: seven views, all 12 specialists, brownfield replay</h2></div>
+  <div class="shead"><span class="label">&sect;03 &middot; Target</span><h2>Hatherley Plate Target: seven views, all 12 specialists, brownfield replay</h2></div>
   <p class="lead">Open <a href="https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/models/hatherley-plate-target.archimate">models/hatherley-plate-target.archimate</a> in Archi 5.7+ to inspect the full 7-view Target and Migration walk (<code>Plateau</code>, <code>Gap</code>, <code>WorkPackage</code>, <code>Deliverable</code>, <code>ImplementationEvent</code>) plus a brownfield change replay driven from <a href="https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/prompts/target/README.md">prompts/target/</a>.</p>
-  <figure style="margin-top:1.5rem">
-    <img src="runs/target/06-roadmap-migration.png" alt="Hatherley Plate Target Roadmap and Migration view showing plateaus, gaps, and work packages" style="width:100%;height:auto">
-    <figcaption>Target Roadmap and Migration. Exercises Implementation and Migration across all 12 specialist skills.</figcaption>
-  </figure>
-  <figure style="margin-top:1.5rem">
-    <img src="runs/target/brownfield-after.png" alt="Hatherley Plate brownfield replay after-state view" style="width:100%;height:auto">
-    <figcaption>Brownfield replay after-state. Controlled change on an existing model with impact and QA artefacts under <code>docs/runs/target/</code>.</figcaption>
-  </figure>
+  <figure class="figure"><img src="runs/target/06-roadmap-migration.png" alt="Hatherley Plate Target Roadmap and Migration view showing plateaus, gaps, and work packages"><figcaption>Target Roadmap and Migration. Exercises Implementation and Migration across all 12 specialist skills.</figcaption></figure>
+  <figure class="figure"><img src="runs/target/brownfield-after.png" alt="Hatherley Plate brownfield replay after-state view"><figcaption>Brownfield replay after-state. Controlled change on an existing model with impact and QA artefacts under <code>docs/runs/target/</code>.</figcaption></figure>
 </div></section>
 
 <section id="range"><div class="wrap">
   <div class="shead"><span class="label">&sect;04 &middot; Range</span><h2>Moorfield Range: general EA method transferred to aerospace</h2></div>
   <p class="lead">The same enterprise architecture method applies first to general industrial and service organisations before aerospace and defence: here Hawker Range Systems Ltd applies it to a training UAS range. SysML airframe and payload design stays off this ArchiMate canvas. Open <a href="https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/models/moorfield-range.archimate">models/moorfield-range.archimate</a> in Archi to walk its five views.</p>
-  <figure style="margin-top:1.5rem">
-    <img src="runs/moorfield/job-03-range-operations.png" alt="Moorfield Range Operations view: the training-range operations chain" style="width:100%;height:auto">
-    <figcaption>Range Operations. Freeze: RangePlan, AirStack, and GroundOS stay separate; launch equipment sits on the range-floor node.</figcaption>
-  </figure>
+  <figure class="figure"><img src="runs/moorfield/job-03-range-operations.png" alt="Moorfield Range Operations view: the training-range operations chain"><figcaption>Range Operations. Freeze: RangePlan, AirStack, and GroundOS stay separate; launch equipment sits on the range-floor node.</figcaption></figure>
 </div></section>
 
 <section id="install"><div class="wrap">
@@ -185,38 +145,16 @@ cd jgs-archi-skills-we
 </div></section>
 
 </main>
-
-<footer class="site-footer"><div class="wrap">
-  <div class="footer-top">
-    <div class="footer-brand">
-      <img src="images/jgs-emblem.png" alt="" width="48" height="48">
-      <div>
-        <p class="footer-brand-name">JG SYSTEMS CONSULTING LTD.</p>
-        <p class="footer-brand-addr">Brookfield Court, Garforth, LS25 1NB, England &amp; Wales</p>
-        <p class="footer-brand-tag">ENGINEERING TOGETHER</p>
-      </div>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="https://www.jgsystemsconsulting.com/">JG Systems</a>
-      <a href="https://labs.jgsystemsconsulting.com/">Labs</a>
-      <a href="https://jgsystemsconsulting.github.io/jgs-archi-skills/">Skills</a>
-      <a href="https://jgsystemsconsulting.github.io/jgs-archi-mcp/">Bridge</a>
-      <a href="https://jgsystemsconsulting.github.io/jgs-archi-skills-we/">Examples</a>
-      <a href="https://sentinel.jgsystemsconsulting.com/">Sentinel Log</a>
-      <a href="https://www.linkedin.com/company/jg-systems-consulting-ltd">LinkedIn</a>
-    </nav>
-  </div>
+<footer><div class="wrap">
   <div class="tblock">
-    <div><span class="label">Product</span><b>jgs-archi-skills-we</b></div>
-    <div><span class="label">Rev</span><b>0.3.0</b></div>
-    <div><span class="label">Licence</span><b>MPL-2.0</b></div>
-    <div><span class="label">Repository</span><b><a href="https://github.com/jgsystemsconsulting/jgs-archi-skills-we">github.com/jgsystemsconsulting</a></b></div>
-    <div><span class="label">Skills</span><b><a href="https://jgsystemsconsulting.github.io/jgs-archi-skills/">jgs-archi-skills</a></b></div>
-    <div><span class="label">Bridge</span><b><a href="https://jgsystemsconsulting.github.io/jgs-archi-mcp/">jgs-archi-mcp</a></b></div>
-    <div><span class="label">Canvas</span><b>Archi</b></div>
-    <div><span class="label">Owner</span><b>JG Systems Consulting Ltd</b></div>
+      <div class="tcell"><span class="tl">Product</span><b>jgs-archi-skills-we</b></div>
+    <div class="tcell"><span class="tl">Rev</span><b>0.3.0</b></div>
+    <div class="tcell"><span class="tl">Licence</span><b>MPL-2.0</b></div>
+    <div class="tcell"><span class="tl">Repository</span><b>jgsystemsconsulting/jgs-archi-skills-we</b></div>
+    <div class="tcell"><span class="tl">Engine</span><b>Archi 5.7+ / ArchiMate 3.2</b></div>
+    <div class="tcell"><span class="tl">Owner</span><b>JG Systems Consulting Ltd</b></div>
   </div>
-  <p class="foot-note">&copy; 2026 JG Systems Consulting Ltd. MPL-2.0 Licence. See LICENSE and TRADEMARKS.md. To request a commercial or academic licence for JGSC Labs products, or if you are unsure which licence you need, use <a href="https://labs.jgsystemsconsulting.com/licensing.html">labs.jgsystemsconsulting.com/licensing.html</a>. ArchiMate is a trademark of The Open Group.</p>
+  <p class="fnote">© 2026 JG Systems Consulting Ltd. MPL-2.0 Licence. See LICENSE and TRADEMARKS.md. To request a commercial or academic licence for JGSC Labs products, or if you are unsure which licence you need, use https://labs.jgsystemsconsulting.com/licensing.html. ArchiMate is a trademark of The Open Group.</p>
 </div></footer>
 
 </body>

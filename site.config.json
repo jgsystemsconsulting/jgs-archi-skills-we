@@ -1,0 +1,96 @@
+{
+  "display_name": "JGS Archi Skills Worked Examples",
+  "page_title": "JGS Archi Skills Worked Examples: SOAM in Archi",
+  "doc_id": "JGS-ARCHI-SKILLS-WE",
+  "rev": "0.3.0",
+  "classification": "PUBLIC",
+  "licence_label": "MPL-2.0",
+  "author_org": "JG Systems Consulting Ltd",
+  "repo_url": "https://github.com/jgsystemsconsulting/jgs-archi-skills-we",
+  "pages_base": "https://jgsystemsconsulting.github.io/jgs-archi-skills-we",
+  "license_url": "https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/LICENSE",
+  "og_description": "Two author-run SOAM worked examples in Archi: a UK plate mill and a training UAS range. Open the models, walk the five views, or replay a paste-fenced job.",
+  "hero_lead": "Worked examples for <a href=\"https://github.com/jgsystemsconsulting/jgs-archi-skills\">jgs-archi-skills</a>. Two fictional SOAM runs live in Archi: a UK plate mill, and a training UAS range. Open the mill model. Archi stays the system of record.",
+  "hero_sub": "These are author-run frozen briefs, not client engagements. No speedup claim.",
+  "ctas": "<a class=\"btn btn-primary\" href=\"#install\">Open the model <span aria-hidden=\"true\">&rarr;</span></a>\n      <a class=\"btn btn-ghost\" href=\"#replay\">Replay a job <span aria-hidden=\"true\">&rarr;</span></a>",
+  "sections": [
+    {
+      "id": "what",
+      "num": "01",
+      "label": "What it is",
+      "heading": "Finished models, not slideware",
+      "html": "<p class=\"lead\">Each example is a real <code>.archimate</code> file you open in Archi 5.7+. Driven by <a href=\"https://jgsystemsconsulting.github.io/jgs-archi-skills/\">jgs-archi-skills</a> (14 skills across 25 ArchiMate 3.2 viewpoints) over <a href=\"https://jgsystemsconsulting.github.io/jgs-archi-mcp/\">JGS Archi Bridge v1.1.0</a> (74 tools, 15 resources), the saved views are ready to inspect without an agent, or you can replay a job from a paste fence and stop at the View Plan gate, where nothing mutates until you approve.</p>\n  <div class=\"grid g3\">\n    <div class=\"cell\"><span class=\"num\">2</span><h3>Organisations, 3 models</h3><p>Hatherley Plate Ltd (As-Is and Target/Migration) and Hawker Range Systems Ltd. Same method, different nouns.</p></div>\n    <div class=\"cell\"><span class=\"num\">5 + 7</span><h3>Views per walk</h3><p>Five As-Is views per baseline model, plus seven Target and Migration views exercising all 12 specialists and brownfield replay.</p></div>\n    <div class=\"cell\"><span class=\"num\">14</span><h3>Skills, gated</h3><p>One orchestrator, 12 specialists, and <code>archi-elicit</code>. Specialists stay orchestrator-dispatched; nothing writes before View Plan approval.</p></div>\n  </div>"
+    },
+    {
+      "id": "views",
+      "num": "02",
+      "label": "Views",
+      "heading": "Hatherley Plate: five views, one freeze",
+      "html": "<p class=\"lead\">The freeze: OrderSight must not swallow MillOS, rolling equipment sits on the mill-floor node, and there are no work packages on the as-is picture. The exports below come straight from the run in this repository; captions are not a substitute for opening Archi.</p>\n  <table class=\"data\">\n    <thead><tr><th>View</th><th>What to look at</th></tr></thead>\n    <tbody>\n      <tr><td><code>Motivation Overview</code></td><td>OrderSight must not swallow MillOS.</td></tr>\n      <tr><td><code>Capability Map</code></td><td>Promise, Order, Mill schedule, Collect.</td></tr>\n      <tr><td><code>Production Operations</code></td><td>Shop-floor chain. No applications on this view.</td></tr>\n      <tr><td><code>Application Support</code></td><td>MillOS, WorksERP, PromiseSheet, OrderSight, PlantGate stay distinct.</td></tr>\n      <tr><td><code>Technology and Physical</code></td><td>Rolling equipment assigned to the mill-floor node.</td></tr>\n    </tbody>\n  </table>\n  <figure class=\"figure\"><img src=\"runs/job-01-motivation-overview.png\" alt=\"Motivation Overview view: OrderSight must not swallow MillOS\"><figcaption>Motivation Overview. Constraint: OrderSight must not swallow MillOS.</figcaption></figure>\n  <figure class=\"figure\"><img src=\"runs/job-02-capability-map.png\" alt=\"Capability Map: Promise, Order, Mill schedule, Collect\"><figcaption>Capability Map. Promise, Order, Mill schedule, Collect.</figcaption></figure>\n  <figure class=\"figure\"><img src=\"runs/job-03-production-operations.png\" alt=\"Production Operations: shop-floor chain, no applications on this view\"><figcaption>Production Operations. Shop-floor chain. No applications on this view.</figcaption></figure>\n  <figure class=\"figure\"><img src=\"runs/job-04-application-support.png\" alt=\"Application Support: MillOS, WorksERP, PromiseSheet, OrderSight, PlantGate stay distinct\"><figcaption>Application Support. MillOS, WorksERP, PromiseSheet, OrderSight, PlantGate stay distinct.</figcaption></figure>\n  <figure class=\"figure\"><img src=\"runs/job-05-technology-and-physical.png\" alt=\"Technology and Physical: rolling equipment assigned to the mill-floor node\"><figcaption>Technology and Physical. Rolling equipment assigned to the mill-floor node.</figcaption></figure>"
+    },
+    {
+      "id": "target",
+      "num": "03",
+      "label": "Target",
+      "heading": "Hatherley Plate Target: seven views, all 12 specialists, brownfield replay",
+      "html": "<p class=\"lead\">Open <a href=\"https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/models/hatherley-plate-target.archimate\">models/hatherley-plate-target.archimate</a> in Archi 5.7+ to inspect the full 7-view Target and Migration walk (<code>Plateau</code>, <code>Gap</code>, <code>WorkPackage</code>, <code>Deliverable</code>, <code>ImplementationEvent</code>) plus a brownfield change replay driven from <a href=\"https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/prompts/target/README.md\">prompts/target/</a>.</p>\n  <figure class=\"figure\"><img src=\"runs/target/06-roadmap-migration.png\" alt=\"Hatherley Plate Target Roadmap and Migration view showing plateaus, gaps, and work packages\"><figcaption>Target Roadmap and Migration. Exercises Implementation and Migration across all 12 specialist skills.</figcaption></figure>\n  <figure class=\"figure\"><img src=\"runs/target/brownfield-after.png\" alt=\"Hatherley Plate brownfield replay after-state view\"><figcaption>Brownfield replay after-state. Controlled change on an existing model with impact and QA artefacts under <code>docs/runs/target/</code>.</figcaption></figure>"
+    },
+    {
+      "id": "range",
+      "num": "04",
+      "label": "Range",
+      "heading": "Moorfield Range: general EA method transferred to aerospace",
+      "html": "<p class=\"lead\">The same enterprise architecture method applies first to general industrial and service organisations before aerospace and defence: here Hawker Range Systems Ltd applies it to a training UAS range. SysML airframe and payload design stays off this ArchiMate canvas. Open <a href=\"https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/models/moorfield-range.archimate\">models/moorfield-range.archimate</a> in Archi to walk its five views.</p>\n  <figure class=\"figure\"><img src=\"runs/moorfield/job-03-range-operations.png\" alt=\"Moorfield Range Operations view: the training-range operations chain\"><figcaption>Range Operations. Freeze: RangePlan, AirStack, and GroundOS stay separate; launch equipment sits on the range-floor node.</figcaption></figure>"
+    },
+    {
+      "id": "install",
+      "num": "05",
+      "label": "Install",
+      "heading": "Open the model",
+      "html": "<p class=\"lead\">Looking at a finished model needs one tool: <a href=\"https://www.archimatetool.com/\">Archi 5.7+</a>. Replaying a job needs <a href=\"https://jgsystemsconsulting.github.io/jgs-archi-mcp/\">JGS Archi Bridge v1.1.0</a> (74 tools, 15 resources, ArchiMate 3.2) and the <a href=\"https://jgsystemsconsulting.github.io/jgs-archi-skills/\">14-skill pack</a> as well.</p>\n  <div class=\"sheet\"><pre># Look at the models: clone and open\ngit clone https://github.com/jgsystemsconsulting/jgs-archi-skills-we\ncd jgs-archi-skills-we\n# then open models/hatherley-plate.archimate (or models/hatherley-plate-target.archimate) in Archi 5.7+</pre></div>\n  <table class=\"data\" style=\"margin-top:1.5rem\">\n    <thead><tr><th>You want to</th><th>You need</th></tr></thead>\n    <tbody>\n      <tr><td>Open the saved views</td><td><a href=\"https://www.archimatetool.com/\">Archi 5.7+</a>. Open the working <code>.archimate</code>, not the <code>.seed</code> copy.</td></tr>\n      <tr><td>Replay a gated job</td><td><a href=\"https://github.com/jgsystemsconsulting/jgs-archi-mcp\">JGS Archi Bridge v1.1.0</a> (<a href=\"https://jgsystemsconsulting.github.io/jgs-archi-mcp/\">site</a>) and <a href=\"https://github.com/jgsystemsconsulting/jgs-archi-skills\">jgs-archi-skills</a> (<a href=\"https://jgsystemsconsulting.github.io/jgs-archi-skills/\">site</a>), installed and running.</td></tr>\n      <tr><td>Run the release gate</td><td>Python 3.10+ (standard library only): <code>python scripts/check_release.py</code>.</td></tr>\n    </tbody>\n  </table>"
+    },
+    {
+      "id": "replay",
+      "num": "06",
+      "label": "Replay",
+      "heading": "First run, five steps",
+      "html": "<p class=\"lead\">Replay drives the same gated flow the saved runs used. Full operator notes: <a href=\"https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/docs/how-to-run.md\">docs/how-to-run.md</a>.</p>\n  <div class=\"grid g2\">\n    <div class=\"cell\"><h3>1. Open the working model</h3><p>Open the named <code>.archimate</code> for the example you mean. Confirm the Bridge <code>get-model-info</code> name matches before anything else.</p></div>\n    <div class=\"cell\"><h3>2. Open a diagram editor</h3><p>Even an empty view. Without one, the Bridge returns <code>MUTATION_FAILED</code> on the UI thread. If it still appears: stop the MCP server, start it again.</p></div>\n    <div class=\"cell\"><h3>3. Paste one fence</h3><p>Copy a fenced block from <a href=\"https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/prompts/README.md\">prompts/</a> (mill), <a href=\"https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/prompts/target/README.md\">prompts/target/</a> (target and brownfield), or <a href=\"https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/prompts/moorfield/README.md\">prompts/moorfield/</a> (range) into an agent that has the 14-skill pack. One job at a time.</p></div>\n    <div class=\"cell\"><h3>4. Judge the View Plan</h3><p>Approve, revise, or abort. Nothing is written until you say yes. A refused plan stays on that job; do not paste job N+1 until job N passed.</p></div>\n  </div>\n  <p class=\"lead\" style=\"margin-top:1.5rem\">After a passed job: File, Save in Archi, then commit the working <code>.archimate</code>. The Bridge has no save tool; closing without Save loses the run. If the agent invents WMS, TMS, a data lake, an ERP replacement, work packages, or an air-vehicle product structure: refuse it, log the row in <a href=\"https://github.com/jgsystemsconsulting/jgs-archi-skills-we/blob/master/defects/log.md\">defects/log.md</a>, and re-paste the same job.</p>"
+    }
+  ],
+  "footer_cells": {
+    "product": "jgs-archi-skills-we",
+    "rev": "0.3.0",
+    "licence": "MPL-2.0",
+    "repository": "jgsystemsconsulting/jgs-archi-skills-we",
+    "engine": "Archi 5.7+ / ArchiMate 3.2",
+    "owner": "JG Systems Consulting Ltd"
+  },
+  "footer_note": "© 2026 JG Systems Consulting Ltd. MPL-2.0 Licence. See LICENSE and TRADEMARKS.md. To request a commercial or academic licence for JGSC Labs products, or if you are unsure which licence you need, use https://labs.jgsystemsconsulting.com/licensing.html. ArchiMate is a trademark of The Open Group.",
+  "card": {
+    "kicker": "Worked examples",
+    "sub": "Two author-run SOAM worked examples modelled in Archi: Hatherley Plate (As-Is and Target/Migration) and Moorfield Range.",
+    "chips": [
+      "3 .archimate models",
+      "5 + 7 views",
+      "14 gated skills",
+      "brownfield replay"
+    ],
+    "facts": [
+      {
+        "t": "Hatherley Plate",
+        "d": "5 As-Is views + 7 Target/Migration views"
+      },
+      {
+        "t": "Moorfield Range",
+        "d": "5 views on a training UAS range"
+      },
+      {
+        "t": "View Plan gate",
+        "d": "nothing mutates until you approve"
+      }
+    ],
+    "lic_note": "ArchiMate is a trademark of The Open Group"
+  },
+  "qr_url": "https://github.com/jgsystemsconsulting/jgs-archi-skills-we",
+  "tagline": "Two author-run SOAM worked examples in Archi: a UK plate mill and a training UAS range."
+}

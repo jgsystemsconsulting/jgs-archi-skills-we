@@ -25,8 +25,8 @@ def check_site_version(root, release_re):
     page = (root / "docs" / "index.html").read_text(encoding="utf-8")
     loci = {
         "softwareVersion": r'"softwareVersion":\s*"(\d+\.\d+\.\d+)"',
-        "masthead REV": r"REV <b>(\d+\.\d+\.\d+)</b>",
-        "footer Rev": r'<span class="label">Rev</span><b>(\d+\.\d+\.\d+)</b>',
+        "masthead REV": r"REV: <b>(\d+\.\d+\.\d+)</b>",
+        "footer Rev": r'<span class="tl">Rev</span><b>(\d+\.\d+\.\d+)</b>',
     }
     bad = []
     for name, pat in loci.items():
