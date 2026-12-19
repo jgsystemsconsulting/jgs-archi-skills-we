@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 JG Systems Consulting Ltd. See LICENSE.
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MPL-2.0
 # Idempotent platform configuration (RR-B-21/23) via the gh CLI.
 set -euo pipefail
 

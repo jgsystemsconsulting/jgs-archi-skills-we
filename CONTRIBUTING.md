@@ -1,9 +1,9 @@
 <!-- Copyright (c) 2026 JG Systems Consulting Ltd. Source: https://github.com/jgsystemsconsulting/jgs-archi-skills-we. See LICENSE. -->
-<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
 
 # Contributing
 
-This repository is MIT-licensed. Fork it, add a replay note, and send a pull
+This repository is MPL-2.0-licensed. See [LICENSE](LICENSE) for license terms and [TRADEMARKS.md](TRADEMARKS.md) for brand guidelines. Fork it, add a replay note, and send a pull
 request if the change belongs upstream.
 
 Skill and Bridge defects do not belong here. File those on
@@ -27,5 +27,7 @@ pack installed. Stop at the View Plan gate.
 
 ## Pull requests
 
-One concern. No tokens, keys, or live client model content. You have the
-right to license the contribution under the MIT License in LICENSE.
+One concern. No tokens, keys, or live client model content. Under MPL-2.0, distributed modifications to existing files must remain under
+MPL-2.0. You have the right to license the contribution under MPL-2.0 in
+LICENSE; please include a `Signed-off-by:` line on commits (Developer
+Certificate of Origin).

@@ -1,5 +1,5 @@
 <!-- Copyright (c) 2026 JG Systems Consulting Ltd. See LICENSE. -->
-<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
 
 ## Purpose
 Show the as-is shop-floor chain from customer promise through works order and mill schedule to plate rolling so plant and sales readers can follow one path without new systems on the canvas.

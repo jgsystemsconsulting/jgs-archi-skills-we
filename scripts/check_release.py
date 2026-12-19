@@ -1,5 +1,5 @@
 # Copyright (c) 2026 JG Systems Consulting Ltd. Source: https://github.com/jgsystemsconsulting/jgs-archi-skills-we. See LICENSE.
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MPL-2.0
 """Release gate (RR-B-15): required files, forbidden paths, forbidden
 content (including .archimate models), headers present, BOM, version
 consistency, ArchiMate product content. Exits non-zero on any failure.
@@ -47,6 +47,7 @@ REQUIRED = [
     "LICENSE",
     "COPYRIGHT",
     "NOTICE",
+    "TRADEMARKS.md",
     "README.md",
     "CHANGELOG.md",
     "RELEASE-INFO.txt",
@@ -145,6 +146,7 @@ for f in tracked:
             fails.append(f"forbidden content in {f}: {rx.pattern}")
 
 HEADER_SENTINEL = "Copyright (c) 2026 JG Systems Consulting Ltd"
+SPDX_SENTINEL = "SPDX-License-Identifier: MPL-2.0"
 for f in tracked:
     if not f.endswith(".py"):
         continue
@@ -153,7 +155,7 @@ for f in tracked:
     head = pathlib.Path(f).read_text(encoding="utf-8", errors="ignore")[:600]
     if HEADER_SENTINEL not in head:
         fails.append(f"header missing: {f}")
-    if "SPDX-License-Identifier" not in head:
+    if SPDX_SENTINEL not in head:
         fails.append(f"SPDX missing: {f}")
 
 fails += check_site_version(pathlib.Path("."), r"^Version:\s*(\d+\.\d+\.\d+)")

@@ -1,5 +1,5 @@
 <!-- Copyright (c) 2026 JG Systems Consulting Ltd. See LICENSE. -->
-<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
 
 ## Views Touched
 - Production Operations (created; viewpoint business_process; id-c189cce2288642d8b1cf3c267270d571)

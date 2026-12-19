@@ -1,10 +1,10 @@
 <!-- Copyright (c) 2026 JG Systems Consulting Ltd. Source: https://github.com/jgsystemsconsulting/jgs-archi-skills-we. See LICENSE. -->
-<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
 
 # jgs-archi-skills-we
 
 <p align="center">
-  <img src="https://img.shields.io/badge/licence-MIT-green" alt="Licence: MIT">
+  <img src="https://img.shields.io/badge/licence-MPL--2.0-blue" alt="Licence: MPL-2.0">
   <img src="https://img.shields.io/badge/version-0.3.0-green" alt="Version 0.3.0">
   <img src="https://img.shields.io/badge/canvas-Archi-orange" alt="Canvas: Archi">
 </p>
@@ -83,7 +83,7 @@ Full operator notes: [docs/how-to-run.md](docs/how-to-run.md). Briefs:
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). To request a commercial or academic licence for
+MPL-2.0. See [LICENSE](LICENSE) and [TRADEMARKS.md](TRADEMARKS.md). To request a commercial or academic licence for
 JGSC Labs products, or if you are unsure which licence you need, use
 https://labs.jgsystemsconsulting.com/licensing.html.
 
